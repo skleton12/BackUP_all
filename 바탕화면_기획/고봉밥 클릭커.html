@@ -1,0 +1,876 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>고봉밥 클릭커</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --wood:#22160e;--wood2:#2c1d13;--panel:rgba(18,11,7,.74);--panel2:rgba(40,27,18,.9);--line:#4b3524;
+  --ink:#f4ebda;--dim:#b8a78e;--rice:#fbf7ee;--gold:#e9b84e;--gold2:#ffd98a;--seal:#b3261e;--seal2:#d2463a;
+  --cel:#8fb9a6;--celD:#3f6a5b;--good:#9fd49a;
+  --display:'Jua','Gowun Dodum',system-ui,sans-serif;
+  --body:'Gowun Dodum',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'DM Mono','Gowun Dodum',ui-monospace,monospace;
+}
+html,body{height:100%}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;padding-inline:16px;padding-block:12px;
+  background:var(--wood);
+  background-image:repeating-linear-gradient(92deg,rgba(255,220,170,.025) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.18) 0 1px,transparent 1px 23px),radial-gradient(ellipse at 20% 0%,#3a2617 0%,transparent 60%);
+  -webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1.1fr) minmax(320px,380px);gap:12px;height:100%}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lbl{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.seal{display:inline-grid;place-items:center;background:var(--seal);color:#fff4e6;font-family:'Gowun Dodum',serif;font-weight:700;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(255,230,210,.35)}
+
+/* 왼쪽: 밥그릇 */
+.left{position:relative;align-items:center;text-align:center;padding:18px 14px}
+.brand{font-family:var(--display);font-size:22px;color:var(--gold);letter-spacing:.02em}
+.count{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-top:10px;text-wrap:balance}
+.count small{font-size:.55em;color:var(--dim);margin-left:4px}
+.rps{font-family:var(--mono);color:var(--dim);font-size:13px;margin-top:2px}
+.rps b{color:var(--ink);font-weight:500}
+.buffs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:26px;margin-top:8px}
+.buff{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(233,184,78,.18);border:1px solid var(--gold);color:var(--gold2)}
+.bowlWrap{position:relative;flex:1;min-height:260px;width:100%;display:grid;place-items:center}
+.rays{position:absolute;width:min(420px,95%);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,190,.08) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite;mask:radial-gradient(circle,#000 30%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bowl{position:relative;width:min(280px,78%);max-width:100%;aspect-ratio:240/220;background:none;border:0;padding:0;transition:transform .08s;z-index:1}
+#bowl:hover{transform:scale(1.03)}
+#bowl.press{transform:scale(.94)}
+#bowl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.steam path{animation:steam 3.2s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}30%{opacity:.5}100%{transform:translateY(-30px);opacity:0}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.clickInfo{font-size:12px;color:var(--dim);font-family:var(--mono)}
+
+/* 가운데 */
+.ticker{padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--gold2);min-height:42px;display:flex;align-items:center;gap:10px}
+.ticker .seal{width:22px;height:22px;font-size:12px;flex:none}
+.tabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:6px 12px;color:var(--dim);font-size:14px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.pane{flex:1;overflow:auto;padding:12px 14px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(75,53,36,.7)}
+.row .rn{font-size:13px}
+.row .rn span{display:block;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.seals{display:flex;flex-wrap:wrap;gap:3px}
+.seals .seal{width:17px;height:17px;font-size:10px}
+.seals .more{font-family:var(--mono);font-size:11px;color:var(--dim);align-self:center;margin-left:4px}
+.empty{color:var(--dim);font-size:13px;padding:10px 0;line-height:1.7}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px}
+.ach{aspect-ratio:1;border-radius:6px;background:#1a110b;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:#5c4a3a;padding:0}
+.ach.on{background:linear-gradient(145deg,#f3e6c8,#d8c39a);color:#6b2a1a;border-color:var(--gold);font-weight:700}
+.info{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:58px;font-size:13px}
+.info b{font-family:var(--display);font-weight:400;font-size:16px;color:var(--gold2)}
+.info .d{color:var(--dim)}
+.info .n{font-family:var(--mono);font-size:12px;color:var(--good)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td{padding:5px 0;border-bottom:1px dashed rgba(75,53,36,.7)}
+.tbl td:last-child{text-align:right;font-family:var(--mono)}
+.tbl td:first-child{color:var(--dim)}
+.harvest h3{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px;color:var(--gold2)}
+.harvest p{color:var(--dim);margin:0 0 10px}
+.bigbtn{background:var(--seal);color:#fff4e6;border:0;border-radius:8px;padding:10px 18px;font-family:var(--display);font-size:18px}
+.bigbtn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:9px 16px;color:var(--dim)}
+.milk{height:10px;border-radius:5px;background:#1a110b;border:1px solid var(--line);overflow:hidden;margin:4px 0 10px}
+.milk i{display:block;height:100%;background:linear-gradient(90deg,#c9a46a,#e8d3a4)}
+
+/* 오른쪽: 장터 */
+.store h2{font-family:var(--display);font-weight:400;font-size:19px;margin:0;color:var(--gold2)}
+.shead{padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.amt{display:flex;gap:3px}
+.amt button{background:none;border:1px solid var(--line);border-radius:5px;padding:2px 8px;font-size:12px;color:var(--dim);font-family:var(--mono)}
+.amt button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
+.sbody{flex:1;overflow:auto;padding:10px 12px}
+.sect{font-size:11px;color:var(--dim);letter-spacing:.14em;margin:2px 0 6px}
+.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-bottom:6px}
+.up{aspect-ratio:1;border-radius:6px;padding:0;border:1px solid var(--celD);background:linear-gradient(145deg,#a9cdbb,#6e9c89);color:#1f3a30;font-weight:700;font-size:15px;display:grid;place-items:center;position:relative}
+.up.no{filter:grayscale(.7) brightness(.55)}
+.up small{position:absolute;bottom:1px;right:3px;font-size:8px;font-family:var(--mono);color:#1f3a30}
+.bld{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:5px;transition:border-color .12s}
+.bld .seal{width:36px;height:36px;font-size:19px}
+.bld .bn{font-family:var(--display);font-size:16px;line-height:1.1}
+.bld .bc{font-family:var(--mono);font-size:12px;color:var(--gold2)}
+.bld .bp{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.bld .bo{font-family:var(--display);font-size:26px;color:rgba(244,235,218,.35);min-width:34px;text-align:right}
+.bld.no{opacity:.55}.bld.no .bc{color:#e07a6a}
+.bld:not(.no):hover{border-color:var(--gold)}
+.bld.mystery{opacity:.35;cursor:default}
+.bld.mystery .seal{background:#3a2a1e}
+
+.left::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 58%,transparent 25%,var(--tint,transparent) 100%);transition:background 2s}
+.left.rA .rays{filter:hue-rotate(170deg) saturate(1.6)}
+.left.rB .rays{filter:sepia(1) hue-rotate(-45deg) saturate(3)}
+.doom{font-size:12px;color:var(--gold2);min-height:18px;margin-top:4px;position:relative;z-index:3}
+.doom b{color:#ff6a55}
+.up.dark{background:linear-gradient(145deg,#d2564c,#6e1d18);border-color:#8a2a22;color:#fff0e6}
+.up.space{background:linear-gradient(145deg,#7fa8e8,#2b3f7a);border-color:#3f5aa0;color:#eef4ff}
+.up.space small{color:#dfe8ff}
+.up.farm{background:linear-gradient(145deg,#d9c77a,#8a7630);border-color:#a08a3a;color:#2b2208}
+.up.dark small{color:#ffd9cf}
+.up.holy{background:linear-gradient(145deg,#f6ecd2,#c9b183);border-color:var(--gold);color:#6b2a1a}
+.gtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.gtop b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--gold2)}
+.garden{display:grid;gap:5px;grid-template-columns:repeat(var(--n),minmax(0,66px));margin-bottom:10px}
+.plot{aspect-ratio:1;border-radius:6px;border:1px solid #5a3d25;padding:0;position:relative;display:grid;place-items:center;font-size:22px;font-weight:700;
+  background:#3b2716;background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.05) 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.25) 1px,transparent 2px);background-size:9px 9px,7px 7px}
+.plot .pl{color:var(--c);text-shadow:0 1px 0 rgba(0,0,0,.6);transition:transform .2s}
+.plot .gb{position:absolute;left:5px;right:5px;bottom:5px;height:3px;background:rgba(0,0,0,.45);border-radius:2px;overflow:hidden}
+.plot .gb i{display:block;height:100%;background:var(--c)}
+.plot.mature{box-shadow:inset 0 0 0 2px var(--gold)}
+.plot.old .pl{opacity:.55}
+.plot.weed{background-color:#3a3316}
+.plot:hover{border-color:var(--gold)}
+.seedbar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.seed{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 8px 3px 4px;font-size:12px}
+.seed .sh{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;background:#3b2716;color:var(--c);font-weight:700}
+.seed[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
+.seed.lock{opacity:.4}
+.gfx{font-family:var(--mono);font-size:12px;color:var(--good);line-height:1.7}
+.ghint{font-size:12px;color:var(--dim);line-height:1.7;margin-top:8px}
+.ghint b{color:var(--ink);font-weight:400}
+#golden.meteor svg{filter:hue-rotate(175deg) saturate(1.8) drop-shadow(0 0 14px rgba(110,160,255,.95))}
+#golden.red svg{filter:hue-rotate(-40deg) saturate(2.6) brightness(.62) drop-shadow(0 0 14px rgba(210,30,20,.95))}
+#golden{position:fixed;z-index:20;width:62px;height:62px;border:0;padding:0;background:none;animation:gpulse 1.2s ease-in-out infinite;transition:opacity .6s}
+#golden svg{width:100%;height:100%;filter:drop-shadow(0 0 12px rgba(255,210,110,.9))}
+@keyframes gpulse{50%{transform:scale(1.12) rotate(8deg)}}
+.ticker{cursor:pointer;transition:background .3s}
+.ticker:hover{background:rgba(233,184,78,.06)}
+.ticker.scoop{background:linear-gradient(90deg,rgba(233,184,78,.28),rgba(233,184,78,.06));color:#fff1c9}
+.ticker.scoop .seal{background:var(--gold);color:#3a1a08}
+.ticker.breaking .seal{animation:blink .6s steps(2) 4}
+@keyframes blink{50%{background:#fff4e6;color:var(--seal)}}
+.ticker .tk{flex:1;min-width:0}
+.ticker .tag{font-size:11px;padding:1px 7px;border-radius:3px;margin-right:6px;background:var(--seal);color:#fff4e6;white-space:nowrap}
+.paper{background:#efe6d2;color:#2a231c;border-radius:6px;padding:14px 16px 16px;box-shadow:0 2px 0 rgba(0,0,0,.4);
+  background-image:radial-gradient(rgba(120,90,50,.06) 1px,transparent 1.5px);background-size:5px 5px}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:3px double #2a231c;padding-bottom:6px;flex-wrap:wrap}
+.mast .nm{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.04em}
+.mast .nm small{font-family:'Gowun Dodum',serif;font-size:13px;color:#7a6a55;margin-left:6px;letter-spacing:.2em}
+.mast .meta{font-family:var(--mono);font-size:11px;color:#6a5a45;text-align:right}
+.hl{padding:10px 0 12px;border-bottom:1px solid #2a231c}
+.hl .k{font-size:11px;letter-spacing:.2em;color:#a0281e}
+.hl h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.25;margin:2px 0 4px;text-wrap:balance}
+.hl p{margin:0;font-size:12.5px;color:#5a4a38}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #2a231c}
+.cols h4{margin:0 0 4px;font-size:11px;letter-spacing:.2em;color:#7a6a55;font-weight:400}
+.wx{display:flex;gap:10px;align-items:center}
+.wx .seal{width:40px;height:40px;font-size:22px;flex:none}
+.wx b{font-family:var(--display);font-weight:400;font-size:18px}
+.wx div{font-size:12px;line-height:1.5}
+.wx .fx{font-family:var(--mono);font-size:11px;color:#3f6a3a}
+.px b{font-family:var(--mono);font-size:20px;font-weight:500}
+.px .ch{font-family:var(--mono);font-size:12px;margin-left:6px}
+.px svg{display:block;width:100%;height:40px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:10px 0 6px}
+.chip{background:none;border:1px solid #b9a98c;border-radius:999px;padding:1px 10px;font-size:12px;color:#5a4a38}
+.chip[aria-pressed="true"]{background:#2a231c;color:#efe6d2;border-color:#2a231c}
+.sit{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;padding:10px 0;border-bottom:1px solid #2a231c}
+.sit div{font-size:11px;color:#7a6a55;letter-spacing:.05em}
+.sit b{display:block;font-family:var(--mono);font-size:14px;font-weight:500;color:#2a231c;letter-spacing:0}
+@media (max-width:680px){.sit{grid-template-columns:1fr 1fr}}
+.arch{list-style:none;margin:0;padding:0}
+.arch li{display:grid;grid-template-columns:44px 42px 1fr;gap:8px;padding:6px 0;border-bottom:1px dotted #b9a98c;font-size:13px;align-items:baseline}
+.arch .tm{font-family:var(--mono);font-size:11px;color:#8a7a65}
+.arch .ct{font-size:11px;color:#fff;background:var(--c,#6a5a45);border-radius:3px;text-align:center;padding:0 2px}
+.arch li.big{font-weight:700}
+@media (max-width:680px){.cols{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#1b120b;border:1px solid var(--gold);color:var(--gold2);padding:7px 16px;border-radius:999px;font-size:14px;z-index:30;pointer-events:none;transition:opacity .4s;max-width:90vw;text-align:center}
+
+@media (max-width:1020px){
+  .app{grid-template-columns:1fr 1fr;height:auto}
+  .left{grid-column:1/-1}
+  .bowlWrap{min-height:240px}
+  .col.mid,.col.store{max-height:78vh}
+}
+@media (max-width:680px){
+  body{padding-block:8px}
+  .app{grid-template-columns:1fr}
+  .col.mid,.col.store{max-height:none}
+  .pane,.sbody{overflow:visible}
+  .row{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <section class="col left">
+    <div class="brand">고봉밥 클릭커</div>
+    <div class="count"><span id="rice">0</span><small>톨</small></div>
+    <div class="rps">초당 <b id="rps">0</b> 톨</div>
+    <div class="buffs" id="buffs"></div>
+    <div class="doom" id="doom"></div>
+    <div class="bowlWrap">
+      <div class="rays"></div>
+      <button id="bowl" aria-label="밥그릇. 누르면 쌀이 나온다"></button>
+      <canvas id="fx"></canvas>
+    </div>
+    <div class="clickInfo">한 번 누를 때 <span id="clickPow">1</span> 톨</div>
+  </section>
+
+  <section class="col mid">
+    <div class="ticker" id="ticker" title="누르면 고봉일보가 펼쳐진다"><span class="seal">報</span><span class="tk" id="news">오늘의 밥상 소식을 기다리는 중.</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="barn">곳간</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="paper">신문</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="garden">텃밭</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ach">업적</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="stat">통계</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="harvest">추수 감사제</button>
+    </div>
+    <div class="pane" id="pane-barn"></div>
+    <div class="pane" id="pane-paper" hidden></div>
+    <div class="pane" id="pane-garden" hidden></div>
+    <div class="pane" id="pane-ach" hidden>
+      <div class="lbl">숭늉 농도 <span id="milkTxt" class="num"></span></div>
+      <div class="milk"><i id="milkBar"></i></div>
+      <div class="achs" id="achs"></div>
+      <div class="info" id="achInfo"><span class="d">업적 칸에 마우스를 올리면 조건이 보인다. 업적 하나마다 숭늉이 4%씩 진해지고, 누룽지 업그레이드가 그만큼 생산량을 올려 준다.</span></div>
+    </div>
+    <div class="pane" id="pane-stat" hidden><table class="tbl" id="stats"></table>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)"><div class="lbl" style="margin-bottom:6px">처음부터 다시</div><div id="resetBox"></div></div></div>
+    <div class="pane harvest" id="pane-harvest" hidden></div>
+  </section>
+
+  <section class="col store">
+    <div class="shead"><h2>장터</h2>
+      <div class="amt" id="amt"><button data-n="1" aria-pressed="true">×1</button><button data-n="10" aria-pressed="false">×10</button><button data-n="100" aria-pressed="false">×100</button><button data-n="max" aria-pressed="false">최대</button></div>
+    </div>
+    <div class="sbody">
+      <div class="sect">업그레이드 <span id="upCount"></span></div>
+      <div class="ups" id="ups"></div>
+      <div class="info" id="info"><span class="d">항목에 마우스를 올리거나 눌러 보면 효과와 수치가 보인다.</span></div>
+      <div class="sect" style="margin-top:12px">건물</div>
+      <div id="blds"></div>
+    </div>
+  </section>
+</div>
+<button id="golden" hidden aria-label="황금 쌀알"></button>
+<div class="toast" id="toast" style="opacity:0"></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* ---------- 숫자 (한국식 단위) ---------- */
+const UNITS=[[1e48,'극'],[1e44,'재'],[1e40,'정'],[1e36,'간'],[1e32,'구'],[1e28,'양'],[1e24,'자'],[1e20,'해'],[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];
+function F(n,dec){
+ if(!isFinite(n))return'∞';if(n<0)return'−'+F(-n,dec);
+ if(n<1e4){if(dec&&n<100&&n%1)return n.toFixed(n<10?1:1).replace(/\.0$/,'');return Math.floor(n).toLocaleString('ko-KR')}
+ if(n>=1e52)return n.toExponential(2);
+ for(const[u,s]of UNITS)if(n>=u){const v=n/u;return(v<10?v.toFixed(2):v<100?v.toFixed(1):Math.floor(v).toLocaleString('ko-KR'))+s}
+}
+const T=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}시간 ${m}분`:m?`${m}분 ${x}초`:`${x}초`};
+
+/* ---------- 데이터 ---------- */
+const BLD=[
+ {id:'chop',n:'젓가락',h:'箸',c:15,p:.1,d:'밥알을 한 톨씩 집어 온다. 10초에 한 톨.'},
+ {id:'granny',n:'농부',h:'農',c:100,p:1,d:'"올해도 풍년이여." 새벽부터 논에 나가는 사람.'},
+ {id:'paddy',n:'논',h:'田',c:1100,p:8,d:'모내기부터 추수까지, 쌀이 자라는 곳.'},
+ {id:'mill',n:'정미소',h:'碾',c:12000,p:47,d:'벼를 찧어 하얀 쌀로 만든다.'},
+ {id:'pot',n:'가마솥 공장',h:'釜',c:130000,p:260,d:'뜸 들이는 시간까지 자동화했다.'},
+ {id:'bank',n:'쌀 은행',h:'銀',c:1.4e6,p:1400,d:'쌀로 이자를 받는다. 이자도 쌀이다.'},
+ {id:'shrine',n:'풍년 사당',h:'祠',c:2e7,p:7800,d:'풍년을 비는 제사가 밤낮으로 이어진다.'},
+ {id:'goblin',n:'도깨비 방망이',h:'鬼',c:3.3e8,p:44000,d:'"쌀 나와라 뚝딱."'},
+ {id:'ship',n:'쌀 수송선',h:'船',c:5.1e9,p:2.6e5,d:'다른 행성의 논에서 쌀을 실어 온다.'},
+ {id:'alch',n:'전분 연금술실',h:'丹',c:7.5e10,p:1.6e6,d:'납을 찹쌀로 바꾸는 데 성공했다.'},
+ {id:'under',n:'저승 곳간',h:'冥',c:1e12,p:1e7,d:'저승사자도 밥은 먹고 일한다.'},
+ {id:'time',n:'시간 방앗간',h:'時',c:1.4e13,p:6.5e7,d:'어제 지은 밥을 오늘로 가져온다.'},
+ {id:'atom',n:'쌀알 가속기',h:'粒',c:1.7e14,p:4.3e8,d:'쌀알을 쪼개 더 작은 쌀알을 만든다.'},
+ {id:'moon',n:'월광 도정기',h:'月',c:2.1e15,p:2.9e9,d:'달빛을 쌀로 도정한다. 옥토끼 협찬.'}
+];
+const BM=Object.fromEntries(BLD.map(b=>[b.id,b]));
+const TIERN=['손맛','정성','비법','장인정신','전설','신화','초월'];
+const TIERAT=[1,5,25,50,100,150,200],TIERC=[10,50,500,5e4,5e6,5e8,5e10];
+const UP=[];
+// 젓가락
+[[1,100,'쇠젓가락','젓가락과 클릭 ×2'],[1,500,'놋젓가락','젓가락과 클릭 ×2'],[10,1e4,'은젓가락','젓가락과 클릭 ×2']].forEach(([at,c,n,d],i)=>UP.push({id:'chop'+i,n,h:'箸',c,d,unlock:s=>s.own.chop>=at,fx:{chopX:2}}));
+[[25,1e5,'천 개의 젓가락','다른 건물 1채마다 젓가락과 클릭 +0.1',0.1],[50,1e7,'백만 개의 젓가락','천 개의 젓가락 효과 ×5',0],[100,1e8,'억만 개의 젓가락','천 개의 젓가락 효과 ×10',0],[150,1e9,'무량수 젓가락','천 개의 젓가락 효과 ×20',0]].forEach(([at,c,n,d,v],i)=>UP.push({id:'kilo'+i,n,h:'千',c,d,unlock:s=>s.own.chop>=at,fx:i===0?{kilo:.1}:{kiloX:[0,5,10,20][i]}}));
+// 건물별 등급
+BLD.forEach(b=>{if(b.id==='chop')return;TIERAT.forEach((at,i)=>UP.push({id:b.id+'T'+i,n:`${b.n}의 ${TIERN[i]}`,h:b.h,c:b.c*TIERC[i],d:`${b.n} 생산량 ×2`,unlock:s=>s.own[b.id]>=at,fx:{bX:b.id}}))});
+// 주걱 (클릭)
+[['나무 주걱',1e3,5e4],['놋쇠 주걱',1e5,5e6],['은 주걱',1e7,5e8],['금 주걱',1e9,5e10],['옥 주걱',1e11,5e12],['용궁 주걱',1e13,5e14]].forEach(([n,u,c],i)=>UP.push({id:'spat'+i,n,h:'杓',c,d:'클릭할 때 초당 생산량의 1%를 더 받는다',unlock:s=>s.baked>=u,fx:{clickPct:.01}}));
+// 반찬 (전체 배율)
+[['김',1e5,5],['김치',5e5,5],['계란후라이',5e6,5],['멸치볶음',5e7,5],['된장찌개',5e8,10],['불고기',5e9,10],['갈비찜',5e10,10],['간장게장',5e11,15],['굴비',5e12,15],['신선로',5e13,20],['궁중 수라상',5e14,25],['만한전석',5e15,30]].forEach(([n,c,p],i)=>UP.push({id:'side'+i,n,h:'饌',c,d:`밥도둑 반찬. 전체 생산량 +${p}%`,unlock:s=>s.baked>=c/2,fx:{side:p}}));
+// 누룽지 (숭늉)
+[['누룽지',5,9e4],['숭늉 한 사발',15,9e6],['구수한 누룽지탕',25,9e8],['가마솥 바닥의 비밀',40,9e10],['천년 누룽지',55,9e12]].forEach(([n,a,c],i)=>UP.push({id:'nuru'+i,n,h:'湯',c,d:`숭늉 농도 10%마다 생산량 +${[1,1.25,1.5,1.75,2][i]}%`,unlock:s=>s.ach.size>=a,fx:{milk:[.1,.125,.15,.175,.2][i]}}));
+// 황금 쌀알
+UP.push({id:'gold0',n:'복주머니',h:'福',c:7.7e6,d:'황금 쌀알이 두 배 자주 나타난다',unlock:s=>s.golden>=7,fx:{gFreq:2}});
+UP.push({id:'gold1',n:'도깨비 감투',h:'福',c:7.7e8,d:'황금 쌀알 효과가 두 배 오래간다',unlock:s=>s.golden>=27,fx:{gDur:2}});
+UP.push({id:'gold2',n:'삼신할매의 가호',h:'福',c:7.7e10,d:'황금 쌀알이 화면에 두 배 오래 머문다',unlock:s=>s.golden>=77,fx:{gStay:2}});
+// 농부 연구 → 두 갈래 막장
+UP.push({id:'far0',n:'농기구 개량',h:'農',farm:1,c:1e6,d:'농부 생산 ×2. 호미가 경운기가 됐다.',unlock:s=>s.own.granny>=6&&s.baked>=5e5,fx:{bX:'granny'}});
+UP.push({id:'far1',n:'품종 개량',h:'農',farm:1,c:5e6,d:'농부 생산 ×2. 이제 농부들이 더 큰 꿈을 꾼다. 다음 연구에서 길이 둘로 갈린다.',unlock:s=>s.ups.has('far0'),fx:{bX:'granny'}});
+const RA=[['쌀라포밍 계획: 달',2.5e7,1.1,'달에 첫 모를 심는다'],['화성 쌀라포밍',1.25e8,1.15,'붉은 행성을 초록 논으로'],['금성 쌀라포밍',6.25e8,1.2,'구름 위에 계단식 논을 올린다'],['유로파 얼음논',5e9,1.25,'목성 위성의 얼음 밑에서 수경 재배'],['태양계 논 연합',5e10,1.3,'행성마다 논 한 마지기씩'],['다이슨 논',1e12,2,'태양을 논으로 두른다']];
+RA.forEach(([n,c,x,flav],i)=>UP.push({id:'ra'+i,n,h:'宇',space:1,route:'A',c,d:`농부 생산 ×2 · 전체 생산 ×${x}. ${flav}.${i===0?' ⚠ 쌀 냄새를 맡은 우주 메뚜기와 운석 쌀알이 따라온다.':''}`,unlock:s=>i===0?(s.ups.has('far1')&&!s.route):s.ups.has('ra'+(i-1)),fx:{bX:'granny',allX:x}}));
+const RB=[['농부의 단결',2.5e7,{allX:1.1},'농민회 결성. 탐관오리가 곳간을 노리기 시작한다'],['총파업',1.25e8,{allX:1.1,clickX:1.5},'클릭 ×1.5. 논을 멈추자 세상이 멈췄다'],['쌀산주의 혁명',6.25e8,{allX:1.15,ration:1},'2분마다 인민 배급으로 5분치 쌀'],['쌀산주의 공화국',5e9,{allX:1.25},'국기는 흰 쌀알 한 톨'],['만국의 농부여 단결하라',5e10,{allX:2},'전 세계 농민회가 연대한다']];
+RB.forEach(([n,c,f,flav],i)=>UP.push({id:'rb'+i,n,h:'團',dark:1,route:'B',c,d:`농부 생산 ×2 · 전체 생산 ×${f.allX}. ${flav}.${i===0?' ⚠ 한 번 단결하면 영원히 되돌릴 수 없다. 추수 감사제를 지내도 혁명은 남고, 쌀라포밍의 길은 영영 닫힌다.':''}`,unlock:s=>i===0?(s.egg&&s.ups.has('far1')&&!s.route):s.ups.has('rb'+(i-1)),fx:Object.assign({bX:'granny'},f)}));
+const UPM=Object.fromEntries(UP.map(u=>[u.id,u]));
+
+/* 텃밭 작물 */
+const PL={
+ byeo:{n:'벼',h:'禾',col:'#8fcf6a',mat:4,life:14,cost:1,eff:'생산 +1%',fx:{rps:.01}},
+ bori:{n:'보리',h:'麥',col:'#dcc277',mat:5,life:14,cost:2,eff:'클릭 +3%',fx:{click:.03}},
+ kong:{n:'콩',h:'豆',col:'#b7d57a',mat:6,life:16,cost:3,eff:'황금 쌀알 출현 +3%',fx:{gold:.03}},
+ ssuk:{n:'쑥',h:'艾',col:'#71b082',mat:5,life:22,cost:3,eff:'주변 잡초 막음 · 훼방꾼 출현 −10%',fx:{worm:-.1},guard:1},
+ gochu:{n:'고추',h:'椒',col:'#ee5b40',mat:7,life:16,cost:5,eff:'황금 쌀알 효과 +4% 오래',fx:{gdur:.04}},
+ chapsal:{n:'찹쌀벼',h:'糯',col:'#f4efdc',mat:7,life:18,cost:8,eff:'생산 +3%',fx:{rps:.03}},
+ heukmi:{n:'흑미',h:'黑',col:'#a07ac0',mat:8,life:18,cost:12,eff:'생산 +5%',fx:{rps:.05}},
+ insam:{n:'인삼',h:'蔘',col:'#eab77a',mat:12,life:24,cost:20,eff:'수확 시 초당 생산 30분치 (적립 쌀의 3% 한도)',fx:{},harv:[30,.03]},
+ goldb:{n:'황금벼',h:'金',col:'#ffd26a',mat:14,life:22,cost:40,eff:'황금 쌀알 출현 +8% · 수확 시 60분치 (5% 한도)',fx:{gold:.08},harv:[60,.05]},
+ weed:{n:'도깨비풀',h:'草',col:'#a0ae4a',mat:3,life:30,cost:0,eff:'잡초. 생산 −2%, 빈칸으로 번진다. 수확 시 1~5분치 (1% 한도)',fx:{rps:-.02},harv:['r',.01],weed:1},
+ jeo:{n:'우주벼',h:'宇',col:'#8fb8ff',mat:10,life:20,cost:30,eff:'막장 단계마다 생산 +4%',fx:{doom:.04},dark:1}
+};
+const RECIPE=[['byeo','byeo','bori',.10],['byeo','bori','kong',.08],['byeo','kong','ssuk',.07],['bori','kong','gochu',.06],['byeo','gochu','chapsal',.05],['chapsal','kong','heukmi',.04],['gochu','ssuk','insam',.03],['chapsal','insam','goldb',.02],['heukmi','goldb','jeo',.04,1]];
+const GTICK=15;
+
+/* 업적 */
+const ACH=[];
+[[1,'첫 숟갈'],[1e3,'밥 한 공기'],[1e5,'고봉밥'],[1e6,'한 가마니'],[1e7,'곳간 가득'],[1e8,'마을 잔치'],[1e9,'고을 잔치'],[1e10,'나라 곳간'],[1e11,'풍년'],[1e12,'대풍년'],[1e13,'천하태평'],[1e14,'쌀의 바다'],[1e15,'쌀 은하'],[1e16,'쌀 우주'],[1e18,'밥 다 됐다']].forEach(([v,n])=>ACH.push({id:'b'+v,n,h:'米',d:`이번 판에 쌀 ${F(v)} 톨 짓기`,ok:s=>s.baked>=v}));
+[[1,'밥솥 예열'],[10,'칙칙폭폭'],[100,'뜸 들이기'],[1e3,'김이 모락모락'],[1e4,'밥솥 과열'],[1e5,'쌀 폭포'],[1e6,'쌀 태풍'],[1e7,'쌀 해일'],[1e8,'쌀 블랙홀'],[1e9,'쌀의 빅뱅']].forEach(([v,n])=>ACH.push({id:'r'+v,n,h:'速',d:`초당 ${F(v)} 톨 생산하기`,ok:s=>s.rpsNow>=v}));
+[[100,'주걱질 입문'],[1e3,'주걱질 장인'],[5e3,'손목 조심'],[2e4,'주걱의 신']].forEach(([v,n])=>ACH.push({id:'c'+v,n,h:'杓',d:`밥그릇 ${F(v)}번 누르기`,ok:s=>s.clicks>=v}));
+BLD.forEach(b=>[[1,`첫 ${b.n}`],[50,`${b.n} 50`],[100,`${b.n} 100`]].forEach(([v,n])=>ACH.push({id:b.id+'a'+v,n,h:b.h,d:`${b.n} ${v}채 보유`,ok:s=>s.own[b.id]>=v})));
+[[1,'반짝이는 한 톨'],[7,'황금 일곱 톨'],[27,'금싸라기'],[77,'황금 들판']].forEach(([v,n])=>ACH.push({id:'g'+v,n,h:'金',d:`황금 쌀알 ${v}번 줍기`,ok:s=>s.golden>=v}));
+ACH.push({id:'asc1',n:'첫 추수 감사제',h:'祭',d:'추수 감사제를 한 번 지내기',ok:s=>s.ascends>=1});
+ACH.push({id:'wp1',n:'훼방꾼 퇴치',h:'蟲',d:'우주 메뚜기나 탐관오리 1마리 혼내기',ok:s=>s.wormPops>=1});
+ACH.push({id:'wp50',n:'곳간 지킴이',h:'蟲',d:'훼방꾼 50마리 혼내기',ok:s=>s.wormPops>=50});
+ACH.push({id:'rA1',n:'달나라 모내기',h:'宇',d:'달 쌀라포밍',ok:s=>s.ups.has('ra0')});
+ACH.push({id:'rA6',n:'다이슨 논',h:'宇',d:'태양을 논으로 두르기',ok:s=>s.ups.has('ra5')});
+ACH.push({id:'egg',n:'수상한 전단',h:'團',d:'???',ok:s=>s.egg});
+ACH.push({id:'rB1',n:'농민회 결성',h:'團',d:'농부의 단결',ok:s=>s.ups.has('rb0')});
+ACH.push({id:'rB5',n:'만국의 농부',h:'團',d:'만국의 농부여 단결하라',ok:s=>s.ups.has('rb4')});
+ACH.push({id:'sd4',n:'텃밭 초보',h:'禾',d:'씨앗 4종 찾기',ok:s=>s.garden.seeds.length>=4});
+ACH.push({id:'sdA',n:'종자 은행',h:'禾',d:'씨앗 10종 모두 찾기',ok:s=>s.garden.seeds.length>=10});
+ACH.push({id:'up50',n:'장터 단골',h:'商',d:'업그레이드 50개 구매',ok:s=>s.ups.size>=50});
+
+/* ---------- 상태 ---------- */
+function fresh(){return{rice:0,baked:0,allTime:0,clicks:0,hand:0,golden:0,own:Object.fromEntries(BLD.map(b=>[b.id,0])),ups:new Set(),ach:new Set(),seeds:0,ascends:0,garden:{plots:Array(25).fill(null),seeds:['byeo'],t:GTICK},worms:[],pledgeT:0,pledges:0,covenant:false,wormPops:0,wormTotal:0,route:null,rationT:120,egg:false,newsLog:[],ms:[],issue:1,headline:null,wx:{cur:'clear',next:'rain',t:300},price:[100],start:Date.now(),runStart:Date.now(),last:Date.now(),rpsNow:0,bestRps:0}}
+let S=fresh();
+try{const raw=JSON.parse(localStorage.getItem('gobong.v1')||'null');if(raw){Object.assign(S,raw);S.own=Object.assign(fresh().own,raw.own||{});S.ups=new Set(raw.ups||[]);S.ach=new Set(raw.ach||[]);S.garden=Object.assign(fresh().garden,raw.garden||{});S.worms=raw.worms||[]}}catch(e){}
+function persist(){S.last=Date.now();try{localStorage.setItem('gobong.v1',JSON.stringify({...S,ups:[...S.ups],ach:[...S.ach]}))}catch(e){}}
+let buffs={frenzy:0,click:0,curse:0,elder:0},buyN=1;
+function rawStage(){let n=0;for(const id of S.ups)if(/^r[ab]\d$/.test(id))n++;return n}
+function stage(){return rawStage()}
+const ROUTEN={A:['','달에 첫 모내기','붉은 행성, 초록 논','금성 구름 위 계단식 논','얼음 밑의 논','태양계가 한 마지기','별을 두른 논'],B:['','농민회 결성','총파업','혁명 완수','쌀산주의 공화국','만국의 농부 단결']};
+
+/* ---------- 계산 ---------- */
+function calc(){
+ let allX=1,clickX=1,chopX=1,kilo=0,kiloX=1,clickPct=0,side=0,milkK=[],gFreq=1,gDur=1,gStay=1;const bX={};
+ for(const id of S.ups){const f=UPM[id]&&UPM[id].fx;if(!f)continue;
+  if(f.chopX)chopX*=f.chopX;if(f.kilo)kilo+=f.kilo;if(f.kiloX)kiloX*=f.kiloX;if(f.bX)bX[f.bX]=(bX[f.bX]||1)*2;if(f.allX)allX*=f.allX;if(f.clickX)clickX*=f.clickX;
+  if(f.clickPct)clickPct+=f.clickPct;if(f.side)side+=f.side;if(f.milk)milkK.push(f.milk);if(f.gFreq)gFreq*=f.gFreq;if(f.gDur)gDur*=f.gDur;if(f.gStay)gStay*=f.gStay}
+ const nonChop=BLD.reduce((a,b)=>a+(b.id==='chop'?0:S.own[b.id]),0);
+ const kiloAdd=kilo*kiloX*nonChop;
+ const milk=S.ach.size*.04,G=gardenFx(),st=stage();
+ let mult=(1+side/100)*(1+S.seeds*.01)*Math.max(.1,1+G.rps+G.doom*st)*allX*WX[S.wx.cur].p;for(const k of milkK)mult*=1+milk*k;
+ const per={};let base=0;
+ for(const b of BLD){let p=b.p*(b.id==='chop'?chopX:(bX[b.id]||1));if(b.id==='chop')p+=kiloAdd;per[b.id]=p*mult;base+=per[b.id]*S.own[b.id]}
+ const fr=(buffs.frenzy>0?7:1)*(buffs.elder>0?666:1)*(buffs.curse>0?.5:1);
+ const gross=base*fr,latched=S.worms.filter(w=>w.d<=1).length,rps=gross*(1-.05*latched);
+ let click=((1*chopX+kiloAdd)*mult+clickPct*gross)*(1+G.click)*clickX;if(buffs.click>0)click*=777;
+ gFreq*=1+G.gold;gDur*=1+G.gdur;
+ return{rps,gross,latched,base,per,click,mult,milk,side,clickPct,gFreq,gDur,gStay,kiloAdd,chopX,G,st,fr};
+}
+function cost(b,n){const o=S.own[b.id];let c=0;for(let i=0;i<n;i++)c+=Math.ceil(b.c*1.15**(o+i));return c}
+function maxBuy(b){let n=0,c=0;const o=S.own[b.id];while(n<1000){const k=Math.ceil(b.c*1.15**(o+n));if(c+k>S.rice)break;c+=k;n++}return n}
+
+/* ---------- 밥그릇 SVG ---------- */
+(function bowlSvg(){
+ let g='';const rng=(()=>{let x=7;return()=>(x=(x*16807)%2147483647)/2147483647})();
+ for(let i=0;i<170;i++){const a=rng()*Math.PI,rr=rng();const x=120+Math.cos(a)*92*Math.sqrt(rr)*(rng()<.5?-1:1);const topY=108-Math.sin(Math.acos(Math.min(1,Math.abs(x-120)/96)))*50;const y=topY+rng()*(116-topY);
+  g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.2" ry="2.6" transform="rotate(${(rng()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${rng()<.2?'#f2ead8':'#fffdf7'}" stroke="#e3d8c1" stroke-width=".6"/>`}
+ $('bowl').innerHTML=`<svg viewBox="0 0 240 220" aria-hidden="true">
+ <defs><radialGradient id="rm" cx="45%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e0cb"/></radialGradient>
+ <linearGradient id="bw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6f3ea"/><stop offset=".55" stop-color="#dfe8e1"/><stop offset="1" stop-color="#a9c2b4"/></linearGradient></defs>
+ <g class="steam" stroke="rgba(255,255,255,.55)" stroke-width="5" fill="none" stroke-linecap="round">
+  <path d="M90 40 q-10 -14 0 -26 q10 -12 0 -24"/><path d="M122 34 q-10 -14 0 -26 q10 -12 0 -24"/><path d="M152 40 q-10 -14 0 -26 q10 -12 0 -24"/></g>
+ <ellipse cx="120" cy="206" rx="78" ry="10" fill="rgba(0,0,0,.35)"/>
+ <path d="M22 112 Q120 2 218 112 Z" fill="url(#rm)"/>
+ ${g}
+ <path d="M16 112 H224 Q220 176 162 192 L158 202 H82 L78 192 Q20 176 16 112 Z" fill="url(#bw)" stroke="#8fae9f" stroke-width="1.5"/>
+ <path d="M24 130 Q120 146 216 130" stroke="#3f6a8a" stroke-width="3" fill="none" opacity=".75"/>
+ <path d="M30 140 Q120 156 210 140" stroke="#3f6a8a" stroke-width="1.2" fill="none" opacity=".6"/>
+ <g fill="#3f6a8a" opacity=".7">${[50,85,120,155,190].map(x=>`<circle cx="${x}" cy="${162+Math.abs(x-120)*-.12}" r="4"/>`).join('')}</g>
+ <ellipse cx="120" cy="112" rx="104" ry="8" fill="none" stroke="#f9f7f0" stroke-width="3"/>
+ <path d="M40 124 Q60 170 110 184" stroke="rgba(255,255,255,.45)" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </svg>`;
+})();
+$('golden').innerHTML=`<svg viewBox="0 0 60 60"><defs><radialGradient id="gg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff4c2"/><stop offset=".6" stop-color="#f0bf4a"/><stop offset="1" stop-color="#b07a16"/></radialGradient></defs><ellipse cx="30" cy="30" rx="15" ry="26" transform="rotate(35 30 30)" fill="url(#gg)" stroke="#fff1b8" stroke-width="1.5"/><path d="M24 16 Q30 28 26 44" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none"/></svg>`;
+
+/* ---------- 이펙트 캔버스 ---------- */
+const fx=$('fx'),fctx=fx.getContext('2d');let FW=0,FH=0;
+function fxResize(){const r=fx.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);FW=r.width;FH=r.height;fx.width=FW*d;fx.height=FH*d;fctx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(fxResize).observe(fx);
+let parts=[],floats=[],rain=[];
+function burst(x,y,amount){
+ const n=Math.min(14,4+Math.log10(amount+1)*2);
+ for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-160,160),vy:rnd(-300,-120),r:rnd(0,6.28),vr:rnd(-10,10),life:rnd(.6,1),gold:buffs.click>0});
+ floats.push({x:x+rnd(-10,10),y:y-10,txt:'+'+F(amount,1),life:1});
+}
+
+/* ---------- 입력 ---------- */
+$('bowl').addEventListener('pointerdown',e=>{
+ const c=calc(),v=c.click;S.rice+=v;S.baked+=v;S.allTime+=v;S.hand+=v;S.clicks++;
+ const r=fx.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top,v);
+ const b=$('bowl');b.classList.add('press');setTimeout(()=>b.classList.remove('press'),70);
+ sfx();
+});
+$('bowl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const c=calc();S.rice+=c.click;S.baked+=c.click;S.allTime+=c.click;S.hand+=c.click;S.clicks++;burst(FW/2,FH/2,c.click)}});
+document.querySelectorAll('#amt button').forEach(b=>b.onclick=()=>{buyN=b.dataset.n==='max'?'max':+b.dataset.n;document.querySelectorAll('#amt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderStore(true)});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));['barn','paper','garden','ach','stat','harvest'].forEach(k=>$('pane-'+k).hidden=k!==b.dataset.tab);renderMid(true)});
+
+let AC=null;function sfx(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(rnd(520,640),n);o.frequency.exponentialRampToValueAtTime(260,n+.07);g.gain.setValueAtTime(.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+.08);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+.09)}catch(e){}}
+
+/* ---------- 장터 ---------- */
+let upEls={},bldEls={},infoKey=null;
+function showInfo(html,key){infoKey=key;const el=$('info');if(el._h!==html){el.innerHTML=html;el._h=html}}
+function upInfo(u){const c=calc();const have=S.rice>=u.c;return`<b>${u.n}</b> <span class="d">· ${F(u.c)} 톨</span><div class="d">${u.d}</div><div class="n">${have?'누르면 구매':`${F(u.c-S.rice)} 톨 부족 · 약 ${c.rps>0?T((u.c-S.rice)/c.rps):'∞'} 뒤`}</div>`}
+function bldInfo(b){const c=calc(),own=S.own[b.id],tot=c.per[b.id]*own*(buffs.frenzy>0?7:1),share=c.rps>0?tot/c.rps*100:0,n=buyN==='max'?Math.max(1,maxBuy(b)):buyN;
+ return`<b>${b.n}</b> <span class="d">· 보유 ${own}채</span><div class="d">${b.d}</div><div class="n">1채당 초당 ${F(c.per[b.id],1)} · 전체 초당 ${F(tot,1)} (${share.toFixed(1)}%)</div><div class="n" style="color:var(--gold2)">${n}채 ${F(cost(b,n))} 톨 → 초당 +${F(c.per[b.id]*n*(buffs.frenzy>0?7:1),1)}</div>`}
+function pledgeCost(){return Math.max(1e5,calc().base*300*1.5**S.pledges)}
+function specials(){return[]}
+function availUps(){return specials().concat(UP.filter(u=>!S.ups.has(u.id)&&u.unlock(S)).sort((a,b)=>a.c-b.c))}
+let lastUpKey='';
+function renderStore(force){
+ const av=availUps(),key=av.map(u=>u.id).join(',');
+ if(key!==lastUpKey||force){lastUpKey=key;const box=$('ups');box.innerHTML='';upEls={};
+  if(!av.length)box.innerHTML='<div class="empty" style="grid-column:1/-1">지금 살 수 있는 업그레이드가 없다. 건물을 더 들이거나 쌀을 더 지어 보자.</div>';
+  for(const u of av){const b=document.createElement('button');b.className='up'+(u.dark?' dark':'')+(u.holy?' holy':'')+(u.space?' space':'')+(u.farm?' farm':'');b.innerHTML=`${u.h}<small>${u.id.includes('T')?'Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ'.split(' ')[+u.id.split('T')[1]]:''}</small>`;b.setAttribute('aria-label',u.n);
+   b.onpointerenter=()=>showInfo(upInfo(u),'u'+u.id);b.onfocus=b.onpointerenter;
+   b.onclick=()=>{const cc=u.buy?(specials().find(x=>x.id===u.id)||u).c:u.c;if(S.rice>=cc){S.rice-=cc;if(u.buy)u.buy();else{S.ups.add(u.id);toast(`${u.n} 구매`);if(u.route){S.route=u.route;const rs=rawStage();setTimeout(()=>toast(`${u.route==='A'?'쌀라포밍':'쌀산주의'} ${rs}단계 · ${ROUTEN[u.route][rs]}`),1400);addNews(u.route==='A'?'우주':'혁명',ROUTEHL[u.route][rs-1]||u.n,true)}}lastUpKey='';renderStore(true)}else showInfo(upInfo(u),'u'+u.id)};
+   box.appendChild(b);upEls[u.id]=b}
+  $('upCount').textContent=`· ${S.ups.size}/${UP.length}`;
+ }
+ for(const u of av){const el=upEls[u.id];if(el)el.classList.toggle('no',S.rice<u.c)}
+ // 건물
+ const box=$('blds');
+ if(!box.children.length)for(const b of BLD){const el=document.createElement('button');el.className='bld';
+  el.innerHTML=`<span class="seal">${b.h}</span><span><div class="bn"></div><div class="bc"></div><div class="bp"></div></span><span class="bo"></span>`;
+  el.onpointerenter=()=>{if(!el.classList.contains('mystery'))showInfo(bldInfo(b),'b'+b.id)};el.onfocus=el.onpointerenter;
+  el.onclick=()=>{if(el.classList.contains('mystery'))return;const n=buyN==='max'?maxBuy(b):buyN;if(n<1)return;const c=cost(b,n);if(S.rice<c){showInfo(bldInfo(b),'b'+b.id);return}const before=S.own[b.id];S.rice-=c;S.own[b.id]+=n;bldNews(b,before,S.own[b.id]);showInfo(bldInfo(b),'b'+b.id);renderMid(true)};
+  box.appendChild(el);bldEls[b.id]=el}
+ const c=calc();let shown=0;
+ BLD.forEach((b,i)=>{const el=bldEls[b.id];const seen=S.own[b.id]>0||i===0||S.own[BLD[i-1].id]>0||S.allTime>=b.c;
+  if(!seen&&shown>=1){el.hidden=true;return}el.hidden=false;if(!seen)shown++;
+  const n=buyN==='max'?Math.max(1,maxBuy(b)):buyN,cc=cost(b,n);
+  el.classList.toggle('mystery',!seen);el.classList.toggle('no',S.rice<cc);
+  const bn=seen?b.n:'???',bc=`${buyN==='max'?n+'채 · ':buyN>1?buyN+'채 · ':''}${F(cc)} 톨`,bp=seen?`1채 초당 ${F(c.per[b.id],1)}${S.own[b.id]?` · 합계 ${F(c.per[b.id]*S.own[b.id],1)}`:''}`:'아직 모르는 건물';
+  const q=el.querySelectorAll('div');if(q[0].textContent!==bn)q[0].textContent=bn;if(q[1].textContent!==bc)q[1].textContent=bc;if(q[2].textContent!==bp)q[2].textContent=bp;
+  el.querySelector('.seal').textContent=seen?b.h:'?';const o=el.querySelector('.bo');const ot=S.own[b.id]||'';if(o.textContent!=ot)o.textContent=ot;
+ });
+ if(infoKey){if(infoKey[0]==='b')showInfo(bldInfo(BM[infoKey.slice(1)]),infoKey);else{const id=infoKey.slice(1),u=UPM[id]||specials().find(x=>x.id===id);if(u&&!S.ups.has(u.id))showInfo(upInfo(u),infoKey)}}
+}
+
+/* ---------- 가운데 ---------- */
+let midKey='';
+function renderMid(force){
+ const tab=document.querySelector('.tab[aria-selected="true"]').dataset.tab,c=calc();
+ if(tab==='barn'){const k=BLD.map(b=>S.own[b.id]).join(',')+'|'+Math.round(c.rps);if(k===midKey&&!force)return;midKey=k;
+  const rows=BLD.filter(b=>S.own[b.id]>0);
+  $('pane-barn').innerHTML=rows.length?rows.map(b=>{const o=S.own[b.id],n=Math.min(o,48);return`<div class="row"><div class="rn">${b.n}<span>${o}채 · 초당 ${F(c.per[b.id]*o*(buffs.frenzy>0?7:1),1)}</span></div><div class="seals">${Array.from({length:n},()=>`<span class="seal">${b.h}</span>`).join('')}${o>n?`<span class="more">+${o-n}</span>`:''}</div></div>`}).join(''):
+   `<div class="empty">곳간이 아직 비어 있다. 밥그릇을 눌러 쌀 15톨을 모으면 첫 젓가락을 들일 수 있다.<br>건물은 가만히 있어도 쌀을 지어 주고, 창을 닫아 두면 그동안의 절반을 모아 둔다(최대 12시간).</div>`}
+ else if(tab==='garden')renderGarden(force);
+ else if(tab==='paper')renderPaper(force);
+ else if(tab==='ach'){
+  const box=$('achs');if(!box.children.length||force){box.innerHTML='';for(const a of ACH){const b=document.createElement('button');b.className='ach';b.dataset.id=a.id;b.onpointerenter=b.onfocus=b.onclick=()=>{const on=S.ach.has(a.id);$('achInfo').innerHTML=`<b>${on?a.n:'???'}</b><div class="d">${a.d}</div><div class="n">${on?'달성':'미달성'}</div>`};box.appendChild(b)}}
+  for(const b of box.children){const on=S.ach.has(b.dataset.id);b.classList.toggle('on',on);const h=on?ACH.find(a=>a.id===b.dataset.id).h:'?';if(b.textContent!==h)b.textContent=h}
+  $('milkTxt').textContent=`${Math.round(c.milk*100)}% · 업적 ${S.ach.size}/${ACH.length}`;$('milkBar').style.width=(S.ach.size/ACH.length*100)+'%'}
+ else if(tab==='stat'){renderReset();
+  const rows=[['지금 가진 쌀',F(S.rice)],['이번 판에 지은 쌀',F(S.baked)],['지금까지 지은 쌀 (전체)',F(S.allTime)],['초당 생산',F(c.rps,1)],['한 번 누를 때',F(c.click,1)],['누른 횟수',F(S.clicks)],['손으로 지은 쌀',F(S.hand)],['건물 수',F(BLD.reduce((a,b)=>a+S.own[b.id],0))],['업그레이드',`${S.ups.size} / ${UP.length}`],['업적',`${S.ach.size} / ${ACH.length}`],['반찬 배율',`+${c.side}%`],['숭늉 농도',`${Math.round(c.milk*100)}%`],['볍씨 (영구 +1%씩)',`${S.seeds}개 · +${S.seeds}%`],['전체 배율',`×${c.mult.toFixed(2)}`],['황금 쌀알 주운 횟수',S.golden],['추수 감사제',`${S.ascends}번`],['막장 갈래',S.route==='A'?`쌀라포밍 ${rawStage()}단계`:S.route==='B'?`쌀산주의 ${rawStage()}단계`:'아직 고르지 않음'],['훼방꾼',`${S.worms.length}마리 · 먹는 중 ${c.latched}마리`],['훼방꾼이 먹은 쌀',F(S.worms.reduce((a,w)=>a+w.eaten,0))],['혼낸 훼방꾼',`${S.wormPops}마리 · 되찾은 ${F(S.wormTotal)}`],['텃밭 효과',`생산 ${c.G.rps>=0?'+':''}${Math.round(c.G.rps*100)}% · 클릭 +${Math.round(c.G.click*100)}%`],['찾은 씨앗',`${S.garden.seeds.length} / ${Object.keys(PL).length}`],['이번 판 플레이',T((Date.now()-S.runStart)/1000)],['최고 초당 생산',F(S.bestRps,1)]];
+  const h=rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');if($('stats')._h!==h){$('stats').innerHTML=h;$('stats')._h=h}}
+ else if(tab==='harvest'){
+  const pot=Math.floor(Math.cbrt(S.allTime/1e12)),gain=Math.max(0,pot-S.seeds),next=Math.pow(pot+1,3)*1e12;
+  const h=`<h3>추수 감사제</h3><p>지금까지 지은 쌀을 바쳐 한 해를 마무리한다. 쌀, 건물, 업그레이드는 모두 사라지지만 <b style="color:var(--gold2)">볍씨</b>를 받는다. 볍씨 하나마다 생산량이 영구히 1%씩 오른다. 업적과 황금 쌀알 기록은 남는다.</p>
+  <table class="tbl"><tr><td>가진 볍씨</td><td>${S.seeds}개 (+${S.seeds}%)</td></tr><tr><td>지금 지내면 받는 볍씨</td><td style="color:var(--gold2)">+${gain}개</td></tr><tr><td>다음 볍씨까지</td><td>${F(Math.max(0,next-S.allTime))} 톨</td></tr><tr><td>계산식</td><td>∛(전체 쌀 ÷ 1조)</td></tr></table>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${confirmAsc?`<button class="bigbtn" id="ascYes">정말 지낸다 · 볍씨 +${gain}</button><button class="ghost" id="ascNo">그만두기</button>`:`<button class="bigbtn" id="asc" ${gain<1?'disabled':''}>추수 감사제 지내기</button>`}</div>
+  ${gain<1?'<p style="margin-top:10px">전체 쌀이 1조 톨을 넘으면 첫 볍씨를 받을 수 있다.</p>':''}`;
+  const el=$('pane-harvest');if(el._h!==h){el.innerHTML=h;el._h=h;
+   if($('asc'))$('asc').onclick=()=>{confirmAsc=true;renderMid(true)};
+   if($('ascNo'))$('ascNo').onclick=()=>{confirmAsc=false;renderMid(true)};
+   if($('ascYes'))$('ascYes').onclick=()=>{ascend(gain)}}}
+}
+let confirmAsc=false;
+function ascend(gain){
+ const wasB=S.route==='B',rbKeep=[...S.ups].filter(id=>/^rb\d$/.test(id));
+ const keep={egg:S.egg,ms:S.ms,newsLog:S.newsLog,issue:S.issue,headline:S.headline,wx:S.wx,price:S.price,garden:{plots:Array(25).fill(null),seeds:S.garden.seeds,t:GTICK},wormPops:S.wormPops,wormTotal:S.wormTotal,allTime:S.allTime,seeds:S.seeds+gain,ascends:S.ascends+1,ach:S.ach,golden:S.golden,clicks:S.clicks,start:S.start,bestRps:S.bestRps};
+ S=Object.assign(fresh(),keep);if(wasB){S.route='B';for(const id of rbKeep)S.ups.add(id)}confirmAsc=false;buffs={frenzy:0,click:0,curse:0,elder:0};persist();
+ lastUpKey='';renderStore(true);renderMid(true);toast(`추수 감사제를 지냈다 · 볍씨 ${S.seeds}개 (+${S.seeds}%)`);addNews('속보',`제${S.ascends}회 추수 감사제 거행… 볍씨 ${gain}개 봉납, 생산 영구 +${S.seeds}%`,true);if(wasB)setTimeout(()=>toast('혁명은 되돌릴 수 없다. 추수가 끝나도 농부들은 여전히 단결해 있다'),2200);
+}
+
+/* ---------- 황금 쌀알 ---------- */
+let gTimer=rnd(40,90),gLife=0;
+function spawnGolden(){const g=$('golden'),c=calc();g.style.left=rnd(20,innerWidth-90)+'px';g.style.top=rnd(80,innerHeight-100)+'px';g.style.opacity=1;g.hidden=false;gLife=13*c.gStay;const w=Math.random()<Math.min(.6,c.st*.1);g.classList.remove('wrath','meteor','red');if(w)g.classList.add('wrath',S.route==='A'?'meteor':'red');g.setAttribute('aria-label',w?(S.route==='A'?'운석 쌀알':'붉은 쌀알'):'황금 쌀알')}
+$('golden').onclick=()=>{
+ const c=calc(),r=Math.random(),g=$('golden');g.hidden=true;gLife=0;S.golden++;
+ if(g.classList.contains('wrath')){
+  const A=S.route==='A';
+  if(r<.35){buffs.curse=66*c.gDur;gnews(A?`쌀값 폭락! 우주 쌀이 너무 흔해졌다 · ${Math.round(buffs.curse)}초 동안 생산 ×0.5`:`관료주의! 서류가 쌓여 논이 멈췄다 · ${Math.round(buffs.curse)}초 동안 생산 ×0.5`)}
+  else if(r<.55){const v=Math.min(S.rice*.05,c.base*900);S.rice-=v;gnews(A?`운석 충돌! 곳간에서 쌀 ${F(v)} 톨이 날아갔다`:`암시장 적발! 쌀 ${F(v)} 톨을 몰수당했다`)}
+  else if(r<.8){const v=Math.min(S.rice*.15,c.base*900)+13;S.rice+=v;S.baked+=v;S.allTime+=v;gnews(A?`우주 대박! 소행성 곳간에서 쌀 ${F(v)} 톨`:`인민 배급 대박! 쌀 ${F(v)} 톨`)}
+  else{buffs.elder=6*c.gDur;gnews(A?`은하 풍년! ${Math.round(buffs.elder)}초 동안 생산 ×666`:`5개년 계획 초과 달성! ${Math.round(buffs.elder)}초 동안 생산 ×666`)}
+  return}
+ if(r<.1){buffs.click=13*c.gDur;gnews(`신들린 주걱! ${Math.round(buffs.click)}초 동안 클릭 ×777`)}
+ else if(r<.55){buffs.frenzy=77*c.gDur;gnews(`풍년이다! ${Math.round(buffs.frenzy)}초 동안 생산 ×7`)}
+ else{const v=Math.min(S.rice*.15,c.base*900)+13;S.rice+=v;S.baked+=v;S.allTime+=v;gnews(`대박! 쌀 ${F(v)} 톨이 쏟아졌다`)}
+};
+
+/* ---------- 소식 ---------- */
+function flavorLine(){
+ const o=S.own,L=['동네 농부들 "요즘 애들은 밥을 너무 안 먹어" 한목소리.','밥그릇을 누르면 쌀이 나온다는 소문, 사실로 밝혀져.','전문가 "쌀 한 톨에 농부의 땀 여든여덟 번" 재확인.'];
+ if(o.chop>=10)L.push(`젓가락 ${o.chop}벌, 밤새 쉬지 않고 밥알 집어 나른다.`);
+ if(o.granny>=5)L.push('농부 협회 "모내기 날짜는 협상 대상이 아니다" 성명.');
+ if(o.granny>=10&&!S.egg)L.push('농부들 사이에서 "다섯 번 두드리면 모인다"는 말이 돈다.');
+ if(o.paddy>=10)L.push('논두렁에 개구리 합창단 결성, 벼가 더 잘 자란다는 주장 나와.');
+ if(o.mill>=5)L.push('정미소 사장 "쌀겨로 만든 과자가 쌀보다 비싸게 팔려" 푸념.');
+ if(o.pot>=5)L.push('가마솥 공장 누룽지 부산물, 동네 간식 시장 장악.');
+ if(o.bank>=1)L.push('쌀 은행 금리 발표 "예금 한 가마니에 연 이자 한 공기."');
+ if(o.shrine>=1)L.push('풍년 사당에 올린 떡, 밤마다 사라져… 범인은 도깨비로 추정.');
+ if(o.goblin>=1)L.push('도깨비 "방망이 휘두르다 손목 나갔다" 산재 신청.');
+ if(o.ship>=1)L.push('화성 논에서 첫 벼 수확, 쌀알이 붉은빛을 띤다고.');
+ if(o.under>=1)L.push('저승사자 "이승 밥맛이 더 좋다" 이직 문의 급증.');
+ if(o.moon>=1)L.push('옥토끼 "방아 찧는 건 이제 기계가 한다" 조기 은퇴 선언.');
+ if(buffs.frenzy>0)L.push('긴급 속보: 온 나라에 풍년이 들었다!');
+ if(S.ascends)L.push(`${S.ascends}번째 추수 감사제 이후, 볍씨가 유난히 튼실하다는 평.`);
+ const st=stage();
+ const D={A:[[],['달 표면에 첫 모내기 성공. 옥토끼 "우리 방앗간 옆은 안 된다" 반발.','달 쌀 시식회 "씹는 맛이 가볍다"는 평.'],['화성 붉은 흙, 알고 보니 쌀농사에 최적.','화성 이주민의 첫 끼는 김치볶음밥.','우주 메뚜기 떼 발견, 쌀 냄새를 맡고 지구로 향하는 중.'],['금성 구름 위 계단식 논 완공. 산성비는 "간이 딱 맞는다"는 평.','금성 농부 "여기는 하루가 1년보다 길어서 한 번에 추수한다."'],['유로파 얼음 밑 수경 재배 시작. 외계 생물이 모 심는 모습 포착.'],['태양계 논 연합 출범. 수성은 너무 뜨거워 누룽지 전용 행성으로 지정.','토성 고리, 거대한 쌀 컨베이어 벨트로 개조.'],['태양을 두른 다이슨 논 완성. 이제 태양계에 밤이 없다.','우주 전체 탄수화물 수치 경고 단계 돌입.']],
+  B:[[],['전국 농부들 "우리는 하나다" 농민회 결성.','탐관오리 출몰 주의보. 곳간 단속을 철저히.'],['농부 총파업 사흘째, 도시 식당가 "공깃밥 추가 불가" 공지.','탐관오리들, 밥그릇 가장자리에 몰래 빨대를 꽂는 중.'],['쌀산주의 혁명 완수! 모든 쌀은 모두의 것이 되었다.','배급소 앞 줄, 생각보다 짧다는 평.','"한 톨도 남기지 말자" 새 표어 전국 게시.'],['쌀산주의 공화국 선포. 국기는 흰 쌀알 한 톨.','5개년 계획 발표: "5년 안에 고봉밥을 하늘까지."'],['만국의 농부여 단결하라! 화성 농민회도 연대 성명.','"밥은 먹고 혁명하자" 전 세계 동시 캠페인.']]};
+ const src=st&&S.route?D[S.route].slice(1,Math.min(st,D[S.route].length-1)+1).flat().concat(D[S.route][Math.min(st,D[S.route].length-1)],L.slice(0,2)):L;
+ return src[Math.floor(Math.random()*src.length)];
+}
+
+let toastT;function toast(s){const el=$('toast');el.textContent=s;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>el.style.opacity=0,2800)}
+
+/* ---------- 루프 ---------- */
+let autoAcc=0,autoT=0,last=performance.now(),uiT=0,achT=0,newsT=0,saveT=0;
+function frame(now){
+ const dt=Math.min(1,(now-last)/1000);last=now;
+ const c=calc();
+ const g=c.rps*dt;autoAcc+=g;S.rice+=g;S.baked+=g;S.allTime+=g;S.rpsNow=c.rps;if(c.rps>S.bestRps)S.bestRps=c.rps;
+ for(const k in buffs)buffs[k]=Math.max(0,buffs[k]-dt);
+ if(S.ups.has('rb2')){S.rationT-=dt;if(S.rationT<=0){S.rationT=120;const v=c.base*300;S.rice+=v;S.baked+=v;S.allTime+=v;toast(`인민 배급 도착 · 쌀 ${F(v)} 톨`);addNews('혁명',`인민 배급소 문 열어… 가구당 쌀 ${F(v)} 톨 지급`);const g0=bowlGeo();burst(g0.x,g0.y-40,v)}}
+ // 텃밭
+ S.garden.t-=dt*WX[S.wx.cur].g;if(S.garden.t<=0){S.garden.t=GTICK;gardenTick(true)}
+ // 밥벌레
+ updWorms(dt,c);
+ // 황금
+ if(gLife>0){gLife-=dt;if(gLife<2)$('golden').style.opacity=Math.max(0,gLife/2);if(gLife<=0)$('golden').hidden=true}
+ else{gTimer-=dt;if(gTimer<=0){spawnGolden();gTimer=rnd(60,180)/c.gFreq}}
+ // 이펙트
+ fctx.clearRect(0,0,FW,FH);
+ const rainRate=Math.min(12,Math.log10(c.rps+1)*1.6);
+ if(Math.random()<rainRate*dt)rain.push({x:rnd(0,FW),y:-10,vy:rnd(40,90),r:rnd(0,6)});
+ for(const p of rain){p.y+=p.vy*dt;p.r+=dt}rain=rain.filter(p=>p.y<FH+10);
+ fctx.globalAlpha=.35;for(const p of rain)grain(p.x,p.y,p.r,false);fctx.globalAlpha=1;
+ for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=700*dt;p.r+=p.vr*dt;p.life-=dt}parts=parts.filter(p=>p.life>0);
+ for(const p of parts){fctx.globalAlpha=Math.min(1,p.life*2);grain(p.x,p.y,p.r,p.gold)}fctx.globalAlpha=1;
+ fctx.textAlign='center';
+ for(const f of floats){f.y-=50*dt;f.life-=dt;fctx.globalAlpha=Math.max(0,f.life);fctx.font=f.small?"12px Jua, sans-serif":f.auto?"15px Jua, sans-serif":"20px Jua, sans-serif";fctx.fillStyle='rgba(0,0,0,.5)';fctx.fillText(f.txt,f.x+1.5,f.y+1.5);fctx.fillStyle=f.auto?'#ffd98a':buffs.click>0?'#ffd98a':'#fffaf0';fctx.fillText(f.txt,f.x,f.y)}
+ floats=floats.filter(f=>f.life>0);fctx.globalAlpha=1;
+ autoT+=dt;if(autoT>=1){autoT=0;if(autoAcc>0&&FW){const g0=bowlGeo();floats.push({x:g0.x+rnd(-g0.R*.55,g0.R*.55),y:g0.y-g0.R*.75,txt:'+'+F(autoAcc,1),life:1.3,auto:true})}autoAcc=0}
+ drawChops();drawRoute();drawWorms();
+ uiT+=dt;if(uiT>.1){uiT=0;ui(c)}
+ achT+=dt;if(achT>1){achT=0;checkAch()}
+ newsT+=dt;if(newsT>9){newsT=0;tickNews()}
+ updWeather(dt);
+ saveT+=dt;if(saveT>10){saveT=0;persist()}
+ requestAnimationFrame(frame);
+}
+function grain(x,y,r,gold){fctx.save();fctx.translate(x,y);fctx.rotate(r);fctx.fillStyle=gold?'#ffd26a':'#fffcf3';fctx.strokeStyle=gold?'#b07a16':'#d9ccb0';fctx.lineWidth=.8;fctx.beginPath();fctx.ellipse(0,0,5,2.6,0,0,7);fctx.fill();fctx.stroke();fctx.restore()}
+function ui(c){
+ const r=F(S.rice);if($('rice').textContent!==r)$('rice').textContent=r;
+ $('rps').textContent=F(c.rps,1)+(c.latched?` (${S.route==='B'?'탐관오리':'우주 메뚜기'} ${c.latched}마리가 ${c.latched*5}% 가로채는 중)`:'');
+ const rs=rawStage(),st=c.st,left=document.querySelector('.left'),A=S.route==='A';
+ left.style.setProperty('--tint',rs?(A?`rgba(40,70,190,${Math.min(.6,.1+rs*.08)})`:`rgba(190,35,20,${Math.min(.55,.1+rs*.09)})`):'transparent');
+ left.classList.toggle('rA',rs>0&&A);left.classList.toggle('rB',rs>0&&!A);
+ const dh=rs?`${A?'쌀라포밍':'쌀산주의'} <b>${rs}단계</b> · ${ROUTEN[S.route][rs]} · ${A?'운석':'붉은'} 쌀알 ${Math.round(Math.min(.6,st*.1)*100)}%${S.ups.has('rb2')?` · 다음 배급 ${Math.ceil(S.rationT)}초`:''}`:'';
+ if($('doom')._h!==dh){$('doom').innerHTML=dh;$('doom')._h=dh}
+ const bh=(buffs.frenzy>0?`<span class="buff">풍년 ×7 · ${Math.ceil(buffs.frenzy)}초</span>`:'')+(buffs.click>0?`<span class="buff">신들린 주걱 ×777 · ${Math.ceil(buffs.click)}초</span>`:'')+(buffs.curse>0?`<span class="buff" style="color:#ff9a86;border-color:#b3261e">${S.route==='A'?'쌀값 폭락':'관료주의'} ×0.5 · ${Math.ceil(buffs.curse)}초</span>`:'')+(buffs.elder>0?`<span class="buff">${S.route==='A'?'은하 풍년':'계획 초과 달성'} ×666 · ${Math.ceil(buffs.elder)}초</span>`:'');
+ const wxo=WX[S.wx.cur];const bh2=(S.wx.cur!=='clear'?`<span class="buff" style="border-color:#6fa8b8;color:#cfe8f0;background:rgba(111,168,184,.14)">${wxo.h} ${wxo.n} · ${wxo.d}</span>`:'')+bh;
+ if($('buffs')._h!==bh2){$('buffs').innerHTML=bh2;$('buffs')._h=bh2}
+ document.title=`${F(S.rice)} 톨 · 고봉밥 클릭커`;
+ renderStore();renderMid();
+}
+function checkAch(){milestones();for(const a of ACH)if(!S.ach.has(a.id)&&a.ok(S)){S.ach.add(a.id);toast(`업적 달성 · ${a.n} (숭늉 +4%)`);addNews('사회',`[업적] ${a.n} · ${pick(['동네 어르신들 "대단하다" 칭찬','이장님 마을 방송으로 축하','떡 돌리는 집 늘어','SNS에서 화제','경로당 화투판 잠시 중단하고 박수','라디오 사연으로 소개돼'])}`)}}
+
+/* ---------- 이스터에그: 농부의 단결 ---------- */
+let eggTaps=[];
+$('pane-barn').addEventListener('click',e=>{
+ const t=e.target;if(!t.classList||!t.classList.contains('seal')||t.textContent!=='農')return;
+ const now=performance.now();eggTaps=eggTaps.filter(x=>now-x<4000);eggTaps.push(now);
+ t.style.transform='scale(1.4)';setTimeout(()=>t.style.transform='',120);
+ if(eggTaps.length>=5&&!S.egg){S.egg=true;eggTaps=[];
+  toast(S.route==='A'?'농부들이 수군거린다… 하지만 이번 판엔 이미 우주로 나갔다. 다음 추수 뒤를 기약하자':!S.ups.has('far1')?'농부들 사이에 붉은 전단이 돈다… 품종 개량을 마치면 무언가 열릴 것 같다':'농부들 사이에 붉은 전단이 돈다… 장터에 團 이 나타났다');
+  addNews('혁명','정체불명의 붉은 전단 대량 살포… 경찰 "출처를 알 수 없다"',true);lastUpKey='';renderStore(true)}
+});
+
+/* ---------- 고봉일보 ---------- */
+const WX={clear:{n:'맑음',h:'晴',p:1,g:1,d:'평소대로 자란다.',w:40},rain:{n:'단비',h:'雨',p:1.05,g:1.5,d:'생산 +5% · 텃밭 1.5배 빨리',w:25},monsoon:{n:'장마',h:'霖',p:.95,g:2,d:'생산 −5% · 텃밭 2배 빨리',w:12},drought:{n:'가뭄',h:'旱',p:.9,g:.5,d:'생산 −10% · 텃밭 절반 속도',w:12},typhoon:{n:'태풍',h:'颱',p:.85,g:1,d:'생산 −15% · 훼방꾼이 모두 날아간다',w:6}};
+const CATC={속보:'#a0281e',경제:'#3f5f8a',농사:'#4f7d3a',날씨:'#2f7a8a',사회:'#6a5a45',우주:'#3b4a9a',혁명:'#b3261e',특종:'#b07a16'};
+const ROUTEHL={A:['인류, 달에 첫 모를 심다… "한 톨은 작지만 인류에겐 큰 한 공기"','화성 쌀라포밍 성공! 붉은 행성에 초록 물결','금성 구름 위 계단식 논 완공, 산성비 "간이 딱 맞아"','유로파 얼음 밑 수경 논 가동… 외계 미생물 모내기 참여','태양계 논 연합 공식 출범, 수성은 누룽지 전용 행성으로','다이슨 논 완성! 태양계에 밤이 사라졌다'],
+ B:['전국 논에서 농부들이 갑자기 사라져… 알고 보니 전원 농민회 결성 집회 참석','농부 총파업 돌입, 도시 식당가 "공깃밥 추가 불가"','쌀산주의 혁명 완수! 모든 쌀은 모두의 것','쌀산주의 공화국 선포, 국기는 흰 쌀알 한 톨','만국의 농부여 단결하라! 화성 농민회도 연대 선언']};
+function addNews(cat,txt,big){
+ const e={t:Date.now(),cat,txt,big:!!big};S.newsLog.unshift(e);if(S.newsLog.length>80)S.newsLog.length=80;
+ if(big){S.headline=e;S.issue++;breaking.push(e)}
+ paperDirty=true;
+}
+function gnews(s){toast(s);addNews('속보',s.replace(/!/,'!'),true)}
+let breaking=[],scoop=null,paperDirty=true,filt='전체';
+function bldNews(b,a,z){
+ const M=[1,10,50,100,200,300,400,500];for(const m of M)if(a<m&&z>=m){
+  if(m===1)addNews('경제',`${b.n} 첫 가동! "${b.d.replace(/"/g,'')}"`,true);
+  else addNews('경제',`${b.n} ${m}채 돌파… ${['업계 "이제 시작"','지역 경제 들썩','땅값 치솟아','하늘을 가릴 지경','지도에 새로 그려야','국가 기간산업 지정','세계 최대 규모'][M.indexOf(m)-1]}`,m>=100)}
+}
+const PLACES=['김포','이천','철원','여주','나주','김제','당진','해남','제주','상주','의성','평택'];
+const NAMES=['김복례','박만석','이순자','최돌쇠','정풍년','강대박','윤모내','한가득','오곡순','장독대'];
+const SECRET=['새벽 네 시 기상','논에 트로트 틀어 주기','할아버지의 녹슨 호미','쌀뜨물 재활용','젓가락 기도','매일 밤 벼와 대화하기','소금 한 꼬집'];
+const FOOD=['가래떡','누룽지','식혜','막걸리','떡볶이','주먹밥','약밥','쌀국수'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function procLine(){const c=calc(),r=Math.random();
+ if(r<.25)return['농사',`${pick(PLACES)} ${pick(NAMES)}씨, 올해 ${F(c.base*rnd(60,600)+100)} 톨 수확… "비결은 ${pick(SECRET)}"`];
+ if(r<.45)return['사회',`${pick(PLACES)} 쌀 축제에 ${F(rnd(1e3,5e5))}명 몰려… 명물은 ${pick(FOOD)}`];
+ if(r<.65){const L=S.price,v=L[L.length-1];return['경제',`오늘의 쌀값 지수 ${v.toFixed(1)}… 전문가 "${v>110?'거품 조심하라':v<90?'지금이 사재기 적기':'당분간 보합세'}"`]}
+ if(r<.8){const w=WX[S.wx.next];return['날씨',`기상청 "${Math.ceil(S.wx.t/60)}분 뒤 ${w.n}" 예보… ${w.d}`]}
+ const bs=BLD.filter(b=>S.own[b.id]>0);if(bs.length){const b=pick(bs);return['경제',`${pick(PLACES)} 농협, ${b.n} ${Math.ceil(rnd(1,20))}채 추가 도입 검토`]}
+ return['사회',flavorLine()]}
+function tickNews(){
+ const tk=$('ticker'),el=$('news');tk.classList.remove('scoop','breaking');scoop=null;
+ if(breaking.length){const e=breaking.shift();tk.classList.add('breaking');el.innerHTML=`<span class="tag">속보</span>${e.txt}`;return}
+ if(Math.random()<.12&&S.baked>200){scoop=true;tk.classList.add('scoop');el.innerHTML='<span class="tag" style="background:#b07a16">특종</span>'+pick(['제보가 들어왔다! 지금 누르면 특종을 잡는다','익명의 농부가 비밀 문서를 건넸다. 눌러서 확인하자','"이건 1면감이다" 편집장이 소리친다. 지금 눌러라']);return}
+ const r=Math.random();if(r<.25){el.textContent=flavorLine()}else{const[cat,t]=r<.7?situation():procLine();el.innerHTML=`<span class="tag" style="background:${CATC[cat]}">${cat}</span>${t}`;if(Math.random()<.3)addNews(cat,t)}
+}
+$('ticker').onclick=()=>{
+ if(scoop){scoop=null;$('ticker').classList.remove('scoop');const c=calc(),r=Math.random();let t;
+  if(r<.45){const v=Math.min(c.base*600,S.rice*.05)+50;S.rice+=v;S.baked+=v;S.allTime+=v;t=`특종 보도료로 쌀 ${F(v)} 톨을 받았다`}
+  else if(r<.8){buffs.frenzy=Math.max(buffs.frenzy,30);t='특종이 대박 났다! 30초 동안 풍년 ×7'}
+  else{spawnGolden();t='특종 취재 중 황금 쌀알을 발견했다!'}
+  toast(t);addNews('특종',t,true);$('news').textContent='특종 확보! 고봉일보 1면을 확인하자';return}
+ document.querySelector('.tab[data-tab="paper"]').click();
+};
+function updWeather(dt){
+ S.wx.t-=dt;if(S.wx.t>0)return;
+ S.wx.cur=S.wx.next;const tot=Object.values(WX).reduce((a,w)=>a+w.w,0);let r=Math.random()*tot;for(const k in WX){if((r-=WX[k].w)<=0){S.wx.next=k;break}}
+ S.wx.t=rnd(240,420);const w=WX[S.wx.cur];
+ if(S.wx.cur==='typhoon'&&S.worms.length){const n=S.worms.length;S.worms=[];addNews('날씨',`태풍 상륙! 밥그릇에 붙어 있던 훼방꾼 ${n}마리가 날아갔다`,true)}
+ else addNews('날씨',`오늘 날씨 ${w.n}. ${w.d}`,S.wx.cur!=='clear');
+ // 쌀값
+}
+setInterval(()=>{const L=S.price,v=L[L.length-1],w=S.wx.cur,drift=w==='drought'?1.2:w==='monsoon'?-.4:w==='rain'?-.3:0;
+ let nv=Math.max(40,Math.min(200,v*(1+(rnd(-2.2,2.2)+drift+(100-v)*.02)/100)));L.push(nv);if(L.length>40)L.shift();
+ const ch=(nv-L[Math.max(0,L.length-6)])/L[Math.max(0,L.length-6)]*100;if(Math.abs(ch)>6&&Math.random()<.5)addNews('경제',`쌀값 지수 ${ch>0?'급등':'급락'}… ${nv.toFixed(1)} (${ch>0?'+':''}${ch.toFixed(1)}%)`);paperDirty=true},30000);
+function tm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+let paperT=0;function renderPaper(force){
+ if(performance.now()-paperT>3000)paperDirty=true;
+ if(!paperDirty&&!force){const e=$('wxT');if(e)e.textContent=Math.ceil(S.wx.t/60);return}paperDirty=false;
+ const w=WX[S.wx.cur],nx=WX[S.wx.next],L=S.price,v=L[L.length-1],v0=L[0],ch=(v-v0)/v0*100;
+ const mn=Math.min(...L),mx=Math.max(...L),pts=L.map((y,i)=>`${(i/(Math.max(1,L.length-1))*200).toFixed(1)},${(36-(y-mn)/Math.max(1,mx-mn)*32).toFixed(1)}`).join(' ');
+ const h=S.headline;const cats=['전체',...Object.keys(CATC).filter(c=>S.newsLog.some(e=>e.cat===c))];
+ const list=S.newsLog.filter(e=>filt==='전체'||e.cat===filt).slice(0,50);
+ paperT=performance.now();$('pane-paper').innerHTML=`<div class="paper">
+ <div class="mast"><div class="nm">고봉일보<small>高峰日報</small></div><div class="meta">제 ${S.issue}호 · ${new Date().toLocaleDateString('ko-KR')}<br>발행인 농부 ${F(S.own.granny)}명 · 구독료 쌀 한 톨</div></div>
+ <div class="hl"><div class="k">${h?h.cat+' · '+tm(h.t):'창간호'}</div><h3>${h?h.txt:'고봉일보 창간… "밥은 먹고 다니자"'}</h3><p>${h?'':'쌀 한 톨의 소식까지 빠짐없이 전합니다. 전광판의 특종은 누르는 사람이 임자.'}</p></div>
+ <div class="cols">
+  <div><h4>오늘의 날씨</h4><div class="wx"><span class="seal">${w.h}</span><div><b>${w.n}</b><div class="fx">${w.d}</div><div>다음 예보 · <span id="wxT">${Math.ceil(S.wx.t/60)}</span>분 뒤 ${nx.n}</div></div></div></div>
+  <div class="px"><h4>쌀값 지수</h4><b>${v.toFixed(1)}</b><span class="ch" style="color:${ch>=0?'#a0281e':'#3f5f8a'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(1)}%</span>
+   <svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#2a231c" stroke-width="1.5"/><circle cx="200" cy="${(36-(v-mn)/Math.max(1,mx-mn)*32).toFixed(1)}" r="2.5" fill="#a0281e"/></svg></div>
+ </div>
+ <div class="sit">${(()=>{const c=calc(),bs=BLD.filter(b=>S.own[b.id]>0),top=bs.length?bs.reduce((a,b)=>c.per[a.id]*S.own[a.id]>c.per[b.id]*S.own[b.id]?a:b):null;
+  return[['곳간 비축',F(S.rice)+' 톨'],['초당 생산',F(c.rps,1)+' 톨'],['누적 재배',F(S.allTime)+' 톨'],['주력 건물',top?`${top.n} ${S.own[top.id]}채`:'—'],['건물 합계',F(bs.reduce((a,b)=>a+S.own[b.id],0))+'채'],['훼방꾼',c.latched?`${c.latched}마리 · −${c.latched*5}%`:'없음'],['텃밭',S.own.paddy?`${S.garden.plots.filter(Boolean).length}칸 경작 · 씨앗 ${S.garden.seeds.length}종`:'잠김'],['막장',S.route==='A'?`쌀라포밍 ${rawStage()}단계`:S.route==='B'?`쌀산주의 ${rawStage()}단계`:'평온'],['볍씨',S.seeds+'개']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')})()}</div>
+ <div class="chips">${cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${filt===c}">${c}</button>`).join('')}</div>
+ <ul class="arch">${list.length?list.map(e=>`<li class="${e.big?'big':''}"><span class="tm">${tm(e.t)}</span><span class="ct" style="--c:${CATC[e.cat]||'#6a5a45'}">${e.cat}</span><span>${e.txt}</span></li>`).join(''):'<li><span></span><span></span><span>아직 기사가 없다. 건물을 들이고, 황금 쌀알을 줍고, 텃밭을 가꾸면 기자가 달려온다.</span></li>'}</ul>
+ </div>`;
+ $('pane-paper').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filt=b.dataset.c;renderPaper(true)});
+}
+
+/* ---------- 처음부터 다시 ---------- */
+let resetAsk=false;
+function renderReset(){
+ const h=resetAsk?`<p style="color:#ff9a86;margin:0 0 8px;font-size:13px">쌀, 건물, 업그레이드, 업적, 볍씨, 텃밭 씨앗, 신문 기록, 쌀산주의까지 전부 지워진다. 되돌릴 수 없다.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bigbtn" id="rsYes">정말 전부 지우기</button><button class="ghost" id="rsNo">그만두기</button></div>`
+  :`<p style="color:var(--dim);margin:0 0 8px;font-size:13px">볍씨를 받고 이어서 하려면 추수 감사제를, 저장 기록을 통째로 지우고 새로 하려면 아래 버튼을 쓴다.</p><button class="ghost" id="rsAsk">새로 하기</button>`;
+ const el=$('resetBox');if(el._h===h)return;el.innerHTML=h;el._h=h;
+ if($('rsAsk'))$('rsAsk').onclick=()=>{resetAsk=true;renderReset()};
+ if($('rsNo'))$('rsNo').onclick=()=>{resetAsk=false;renderReset()};
+ if($('rsYes'))$('rsYes').onclick=()=>{
+  try{localStorage.removeItem('gobong.v1')}catch(e){}
+  S=fresh();buffs={frenzy:0,click:0,curse:0,elder:0};resetAsk=false;breaking=[];scoop=null;gSel='byeo';gInfo=null;
+  $('golden').hidden=true;gLife=0;gTimer=rnd(40,90);parts=[];floats=[];
+  const ab=$('achs');if(ab)ab.innerHTML='';lastUpKey='';midKey='';gKey='';paperDirty=true;
+  persist();renderStore(true);renderMid(true);renderReset();toast('새 밥상을 차렸다. 처음부터 다시 시작!');
+ };
+}
+
+/* ---------- 게임 상황 기사 ---------- */
+function pow10(k){const i=Math.floor(k/4),r=k%4,pre=['1','10','100','1천'][r];if(i===0)return r===3?'1천':pre;const u=['','만','억','조','경','해','자','양','구','간','정','재','극'][i];return(r===3?'1천':pre)+u}
+function msOnce(key,cat,txt,big){if(S.ms.includes(key))return;S.ms.push(key);addNews(cat,txt,big)}
+function milestones(){
+ const c=calc();
+ for(let k=3;k<=48;k++){if(S.allTime<10**k)break;msOnce('at'+k,k>=6?'속보':'경제',`쌀 재배 누적 ${pow10(k)} 톨 돌파! ${k<5?'첫 가마니를 향해':k<8?'동네 곳간이 비좁아졌다':k<12?'나라 곳간 규모':k<20?'지구가 밥그릇처럼 보인다':'우주가 밥 냄새로 가득'}`,k>=6)}
+ for(let k=1;k<=40;k++){if(c.rps<10**k)break;msOnce('rps'+k,'경제',`초당 쌀 ${pow10(k)} 톨 시대 개막… ${k<3?'밥솥이 쉴 틈이 없다':k<6?'쌀 트럭 줄이 끝이 안 보여':'시간당 생산량을 세다 통계청 직원 기절'}`,k>=4)}
+ for(const n of[100,1000,10000,100000])if(S.clicks>=n)msOnce('cl'+n,'사회',`밥그릇 누른 횟수 ${F(n)}회 돌파… 정형외과 "손목 조심하세요"`);
+ const nb=BLD.reduce((a,b)=>a+S.own[b.id],0);for(const n of[10,50,100,250,500,1000])if(nb>=n)msOnce('bd'+n,'경제',`곳간 건물 ${F(n)}채 돌파… ${n<100?'마을이 공사판':'위성 사진에 논이 잡힌다'}`,n>=250);
+ for(const n of[10,25,50,100])if(S.ups.size>=n)msOnce('up'+n,'경제',`장터 업그레이드 ${n}개째 구입… 상인회 "단골 중의 단골"`);
+ if(c.latched>=3)msOnce('pest3r'+S.ascends,S.route==='B'?'혁명':'우주',S.route==='B'?`탐관오리 ${c.latched}명이 곳간에 빨대… 쌀 ${c.latched*5}%가 새고 있다`:`우주 메뚜기 ${c.latched}마리 밥그릇 습격… 생산 ${c.latched*5}% 증발`,true);
+ if(S.own.granny>=15&&!S.egg)msOnce('vanish1','사회',`밤마다 농부들이 하나둘 사라진다… 가족들 "회의 간다더라"`,true);
+ if(S.own.granny>=40&&!S.egg)msOnce('vanish2','사회',`농부 ${S.own.granny}명 중 ${Math.ceil(S.own.granny/3)}명 행방 묘연… 논두렁에서 붉은 천 조각 발견`,true);
+}
+function situation(){
+ const c=calc(),L=[],bs=BLD.filter(b=>S.own[b.id]>0);
+ L.push(['경제',`현재 곳간 비축 쌀 ${F(S.rice)} 톨, 초당 ${F(c.rps,1)} 톨씩 불어나는 중`]);
+ if(bs.length){const top=bs.reduce((a,b)=>c.per[a.id]*S.own[a.id]>c.per[b.id]*S.own[b.id]?a:b),sh=c.per[top.id]*S.own[top.id]*c.fr/Math.max(1,c.rps)*100;L.push(['경제',`요즘 쌀의 ${Math.min(100,sh).toFixed(0)}%는 ${top.n}에서 나온다… ${top.n} ${S.own[top.id]}채 풀가동`])}
+ const nx=BLD.find(b=>S.own[b.id]===0&&S.allTime>=b.c*.3);if(nx)L.push(['경제',`장터 소식: 새 건물 「${nx.n}」 매물 등장, 한 채 ${F(cost(nx,1))} 톨`]);
+ const cheap=bs.filter(b=>maxBuy(b)>=5);if(cheap.length){const b=pick(cheap);L.push(['경제',`지금 곳간이면 ${b.n}을(를) ${maxBuy(b)}채 살 수 있다는 분석`])}
+ if(S.own.paddy>0){const n=gSize(),pl=S.garden.plots.slice(0,25).filter((q,i)=>q&&i%5<n&&Math.floor(i/5)<n),m=pl.filter(q=>q.age>=PL[q.s].mat),wd=pl.filter(q=>q.s==='weed').length;
+  L.push(['농사',`농부네 텃밭 ${n*n}칸 중 ${pl.length}칸 경작, ${m.length}칸 다 자람${wd?` · 도깨비풀 ${wd}포기에 농부들 한숨`:''}`]);
+  if(S.wx.cur==='monsoon'||S.wx.cur==='rain')L.push(['농사',`${WX[S.wx.cur].n} 덕에 텃밭이 ${WX[S.wx.cur].g}배 빨리 자란다… 지금이 모내기 적기`])}
+ if(buffs.frenzy>0)L.push(['속보',`풍년 진행 중! 남은 시간 ${Math.ceil(buffs.frenzy)}초, 생산 ×7`]);
+ if(c.latched)L.push([S.route==='B'?'혁명':'우주',`${S.route==='B'?'탐관오리':'우주 메뚜기'} ${c.latched}마리가 쌀 ${c.latched*5}%를 가로채는 중… 지금까지 ${F(S.worms.reduce((a,w)=>a+w.eaten,0))} 톨`]);
+ if(S.route==='A'){const rs=rawStage();L.push(['우주',`쌀라포밍 완료 행성 ${Math.min(rs,5)}개, 우주 논 면적 ${F(S.own.granny*rs*1000)} 마지기`])}
+ if(S.route==='B'){const rs=rawStage();L.push(['혁명',`인민 농부 ${S.own.granny}명 단결 중${S.ups.has('rb2')?` · 다음 배급까지 ${Math.ceil(S.rationT)}초`:''}`]);if(rs>=3)L.push(['혁명',`배급소 앞 줄 ${F(S.own.granny*37)}명… "생각보다 금방 빠진다"`])}
+ if(!S.egg&&S.own.granny>=10)L.push(['사회',pick([`농부 ${S.own.granny}명 중 몇 명이 밤마다 어딘가로 모인다는 제보`,'논두렁마다 붉은 천 조각이 묶여 있다',`"다섯 번 두드리면 모인다" 농부들 사이 이상한 말 유행`])]);
+ if(S.ascends)L.push(['사회',`볍씨 ${S.seeds}개의 힘으로 생산 영구 +${S.seeds}%… 올해 농사 기대감 ↑`]);
+ return pick(L);
+}
+
+/* ---------- 텃밭 ---------- */
+let gSel='byeo',gInfo=null;
+function gSize(){const p=S.own.paddy;return 3+(p>=25?1:0)+(p>=75?1:0)}
+function gIdx(r,c){return r*5+c}
+function gardenFx(){const G={rps:0,click:0,gold:0,gdur:0,worm:0,doom:0};const n=gSize();
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){const q=S.garden.plots[gIdx(r,c)];if(!q)continue;const P=PL[q.s];if(q.age<P.mat)continue;for(const k in P.fx)G[k]+=P.fx[k]}
+ return G}
+function neigh(r,c){const n=gSize(),L=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const R=r+dr,C=c+dc;if(R<0||C<0||R>=n||C>=n)continue;L.push(S.garden.plots[gIdx(R,C)])}return L}
+function gardenTick(live){
+ const n=gSize(),plots=S.garden.plots,snap=plots.map(q=>q&&{...q}),st=stage();
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){const i=gIdx(r,c),q=plots[i];
+  if(q){q.age++;if(q.age>=PL[q.s].life){plots[i]=null;if(live&&q.s!=='weed')toast(`텃밭의 ${PL[q.s].n}이(가) 시들었다`)}continue}
+  const nb=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const R=r+dr,C=c+dc;if(R<0||C<0||R>=n||C>=n)continue;const x=snap[gIdx(R,C)];if(x)nb.push(x)}
+  const mat=nb.filter(x=>x.age>=PL[x.s].mat),cnt={};for(const x of mat)cnt[x.s]=(cnt[x.s]||0)+1;
+  let sprout=null;
+  for(const[a,b,res,ch,doom]of RECIPE){if(doom&&!st)continue;const ok=a===b?(cnt[a]||0)>=2:(cnt[a]&&cnt[b]);if(ok&&Math.random()<ch){sprout=res;break}}
+  if(!sprout){const guard=mat.some(x=>PL[x.s].guard),wn=nb.filter(x=>x.s==='weed').length;if(!guard&&Math.random()<.008+.05*wn)sprout='weed'}
+  if(sprout){plots[i]={s:sprout,age:0};if(live&&sprout!=='weed'&&!S.garden.seeds.includes(sprout))toast(`텃밭에 처음 보는 싹이 텄다 · ${PL[sprout].n}?`);addNews('농사',`농부네 텃밭에서 신품종 추정 싹 발견… 학계 "${PL[sprout].n} 같다"`)}
+ }
+}
+function seedCost(id){return Math.max(10,calc().base*60*PL[id].cost)}
+function plotClick(i){
+ const q=S.garden.plots[i];
+ if(!q){if(!S.garden.seeds.includes(gSel))return;const c=seedCost(gSel);if(S.rice<c){toast(`${PL[gSel].n} 씨앗 값 ${F(c)} 톨이 모자란다`);return}S.rice-=c;S.garden.plots[i]={s:gSel,age:0};renderGarden(true);return}
+ const P=PL[q.s],mature=q.age>=P.mat;
+ if(mature){
+  if(!S.garden.seeds.includes(q.s)&&!P.weed){S.garden.seeds.push(q.s);toast(`새 씨앗 발견 · ${P.n} (${P.eff})`);addNews('농사',`${P.n} 종자 확보 성공… "${P.eff}" 효과 기대`,true)}
+  if(P.harv){const c=calc(),mins=P.harv[0]==='r'?rnd(1,5):P.harv[0],v=Math.min(c.base*60*mins,S.rice*P.harv[1]);if(v>0){S.rice+=v;S.baked+=v;S.allTime+=v;toast(`${P.n} 수확 · 쌀 ${F(v)} 톨`)}}
+ }
+ S.garden.plots[i]=null;renderGarden(true);
+}
+let gKey='';
+function renderGarden(force){
+ const el=$('pane-garden');
+ if(S.own.paddy<1){const h='<div class="empty">논을 1채 들이면 텃밭이 열린다. 작물을 심어 기르면 다 자란 동안 효과를 주고, 옆 칸에서 새 품종이 싹트기도 한다.</div>';if(el._h!==h){el.innerHTML=h;el._h=h}return}
+ const n=gSize(),c=calc(),G=c.G;
+ const key=n+'|'+S.garden.plots.map(q=>q?q.s+q.age:'-').join()+'|'+S.garden.seeds.join()+'|'+gSel+'|'+Math.floor(Math.log10(c.base+1)*4);
+ if(key===gKey&&!force){const t=$('gT');if(t)t.textContent=Math.ceil(S.garden.t);return}gKey=key;
+ let h=`<div class="gtop"><b>농부네 텃밭 ${n}×${n}</b><span class="lbl">다음 생장까지 <span id="gT">${Math.ceil(S.garden.t)}</span>초 · 논 ${n===3?25:n===4?75:'—'}채면 ${n<5?'칸이 늘어난다':'최대 크기'}</span></div>`;
+ h+='<div class="seedbar">'+Object.entries(PL).filter(([k,P])=>!P.weed).map(([k,P])=>{const has=S.garden.seeds.includes(k);return`<button class="seed${has?'':' lock'}" data-seed="${k}" aria-pressed="${gSel===k}" style="--c:${P.col}"><span class="sh">${has?P.h:'?'}</span>${has?`${P.n} · ${F(seedCost(k))}`:'???'}</button>`}).join('')+'</div>';
+ h+=`<div class="garden" style="--n:${n}">`;
+ for(let r=0;r<n;r++)for(let col=0;col<n;col++){const i=gIdx(r,col),q=S.garden.plots[i];
+  if(!q){h+=`<button class="plot" data-i="${i}" aria-label="빈 칸"></button>`;continue}
+  const P=PL[q.s],m=q.age>=P.mat,old=q.age>=P.life*.8,sc=m?1:.55+.45*q.age/P.mat;
+  h+=`<button class="plot${m?' mature':''}${old?' old':''}${P.weed?' weed':''}" data-i="${i}" style="--c:${P.col}"><span class="pl" style="transform:scale(${sc.toFixed(2)})">${P.h}</span><span class="gb"><i style="width:${Math.min(100,(m?q.age/P.life:q.age/P.mat)*100)}%"></i></span></button>`}
+ h+='</div>';
+ h+=`<div class="gfx">지금 텃밭 효과 · 생산 ${G.rps>=0?'+':''}${Math.round(G.rps*100)}%${G.doom?` · 막장 보너스 +${Math.round(G.doom*c.st*100)}%`:''} · 클릭 +${Math.round(G.click*100)}% · 황금 출현 +${Math.round(G.gold*100)}% · 황금 지속 +${Math.round(G.gdur*100)}%${G.worm?` · 훼방꾼 출현 ${G.worm>0?'+':''}${Math.round(G.worm*100)}%`:''}</div>`;
+ h+=`<div class="info" id="gInfo">${gInfo||'<span class="d">씨앗을 고르고 빈 칸을 누르면 심는다(씨앗 값 = 초당 생산 몇 분치). 다 자란 작물(금테)은 효과를 주고, 누르면 수확한다. 처음 기른 품종을 수확하면 그 씨앗을 얻는다.</span>'}</div>`;
+ const hints=RECIPE.filter(([a,b,res])=>S.garden.seeds.includes(a)&&(S.garden.seeds.includes(b)||b==='weed'||a==='weed')&&!S.garden.seeds.includes(res)).map(([a,b,res,ch,d])=>`<b>${PL[a].n}</b> + <b>${PL[b].n}</b> 사이 빈칸 → ??? (${Math.round(ch*100)}%/생장${d?', 막장 중에만':''})`);
+ h+=`<div class="ghint">${hints.length?'교배 단서 · 다 자란 두 작물 옆 빈칸에서 싹튼다<br>'+hints.join('<br>'):'새로 찾을 단서가 없다. 찾은 품종을 섞어 보자.'}<br>잡초 도깨비풀은 빈칸에 저절로 나고 번진다. 쑥을 기르면 주변에 잡초가 나지 않는다.</div>`;
+ el.innerHTML=h;el._h=h;
+ el.querySelectorAll('.seed').forEach(b=>b.onclick=()=>{if(!S.garden.seeds.includes(b.dataset.seed))return;gSel=b.dataset.seed;renderGarden(true)});
+ el.querySelectorAll('.seed').forEach(b=>b.onpointerenter=()=>{const k=b.dataset.seed,P=PL[k],has=S.garden.seeds.includes(k);gInfo=has?`<b>${P.n}</b> <span class="d">· 씨앗 ${F(seedCost(k))} 톨</span><div class="n">${P.eff}</div><div class="d">${P.mat}번 생장(${P.mat*GTICK}초)에 다 자라고, ${P.life}번 생장 뒤 시든다.</div>`:'<b>???</b><div class="d">교배로 찾아야 하는 품종.</div>';$('gInfo').innerHTML=gInfo});
+ el.querySelectorAll('.plot').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>plotClick(i);b.onpointerenter=()=>{const q=S.garden.plots[i];if(!q){gInfo=`<span class="d">빈 칸 · 누르면 ${PL[gSel].n} 심기 (${F(seedCost(gSel))} 톨)</span>`}else{const P=PL[q.s],m=q.age>=P.mat;gInfo=`<b>${P.n}</b> <span class="d">· ${m?'다 자람':'자라는 중'} · 생장 ${q.age}/${m?P.life:P.mat}</span><div class="n">${P.eff}</div><div class="d">${m?(P.harv?'누르면 수확해서 쌀을 얻는다.':S.garden.seeds.includes(q.s)?'누르면 뽑는다.':'누르면 수확하고 씨앗을 얻는다.'):'아직 덜 자랐다. 누르면 그냥 뽑힌다.'}</div>`}$('gInfo').innerHTML=gInfo}});
+}
+
+/* ---------- 밥벌레 ---------- */
+function bowlGeo(){const fr=fx.getBoundingClientRect(),br=$('bowl').getBoundingClientRect();return{x:br.left-fr.left+br.width/2,y:br.top-fr.top+br.height*.55,R:br.width*.55}}
+function updWorms(dt,c){
+ const st=c.st;
+ if(st>0&&S.worms.length<10&&Math.random()<dt*st/40*Math.max(.1,1+c.G.worm))S.worms.push({a:rnd(0,6.283),d:1.35,eaten:0,hp:3,wob:rnd(0,6)});
+ const eatEach=c.gross*.05*dt;
+ for(const w of S.worms){w.wob+=dt*4;if(w.d>1)w.d=Math.max(1,w.d-dt*.04);else{w.eaten+=eatEach;w.a+=dt*.05}}
+}
+function drawWorms(){
+ if(!S.worms.length)return;const g=bowlGeo(),A=S.route!=='B';
+ for(const w of S.worms){const x=g.x+Math.cos(w.a)*g.R*w.d,y=g.y+Math.sin(w.a)*g.R*.75*w.d,ang=Math.atan2(g.y-y,g.x-x),s=1.45*(1+Math.min(.5,Math.log10(w.eaten+1)*.04));
+  fctx.save();fctx.translate(x,y);
+  if(A){fctx.rotate(ang);fctx.scale(s,s);const leg=Math.sin(w.wob*3)*2;
+   fctx.strokeStyle='#2d4a1c';fctx.lineWidth=1.2;for(const k of[-4,0,4]){fctx.beginPath();fctx.moveTo(k,0);fctx.lineTo(k-3,-6-leg);fctx.moveTo(k,0);fctx.lineTo(k-3,6+leg);fctx.stroke()}
+   fctx.fillStyle='#7fcf5a';fctx.strokeStyle='#2d4a1c';fctx.beginPath();fctx.ellipse(-2,0,9,4.2,0,0,7);fctx.fill();fctx.stroke();
+   fctx.fillStyle='rgba(200,240,255,.55)';fctx.beginPath();fctx.ellipse(-4,-4,7,2.5,-.3,0,7);fctx.ellipse(-4,4,7,2.5,.3,0,7);fctx.fill();
+   fctx.fillStyle='#9fe07a';fctx.beginPath();fctx.arc(7,0,3.6,0,7);fctx.fill();fctx.stroke();
+   fctx.fillStyle='#111';fctx.beginPath();fctx.arc(8.5,-1.6,1,0,7);fctx.arc(8.5,1.6,1,0,7);fctx.fill();
+   fctx.strokeStyle='#2d4a1c';fctx.beginPath();fctx.moveTo(9,-2);fctx.lineTo(14,-5);fctx.moveTo(9,2);fctx.lineTo(14,5);fctx.stroke()}
+  else{fctx.scale(s,s);const bob=Math.sin(w.wob)*1.5;fctx.translate(0,bob);
+   fctx.fillStyle='#5a2a7a';fctx.beginPath();fctx.moveTo(-7,12);fctx.lineTo(7,12);fctx.lineTo(5,2);fctx.lineTo(-5,2);fctx.closePath();fctx.fill();
+   fctx.fillStyle='#f2d2b0';fctx.strokeStyle='#5a3a24';fctx.lineWidth=.8;fctx.beginPath();fctx.arc(0,-3,5,0,7);fctx.fill();fctx.stroke();
+   fctx.fillStyle='#111';fctx.fillRect(-2.6,-4,1.4,1.2);fctx.fillRect(1.2,-4,1.4,1.2);fctx.strokeStyle='#111';fctx.beginPath();fctx.moveTo(-1.8,-.4);fctx.quadraticCurveTo(0,.8,1.8,-.4);fctx.stroke();
+   fctx.fillStyle='#111';fctx.beginPath();fctx.ellipse(0,-7,10,2.2,0,0,7);fctx.fill();fctx.fillRect(-3.5,-13,7,6);
+   fctx.strokeStyle='#e9b84e';fctx.lineWidth=1.4;fctx.beginPath();fctx.moveTo(-4,-1);fctx.lineTo(-11,4);fctx.stroke()}
+  if(w.hp<3){fctx.strokeStyle='rgba(255,210,120,.9)';fctx.lineWidth=1.5;fctx.beginPath();fctx.arc(0,0,11,0,6.283*w.hp/3);fctx.stroke()}
+  fctx.restore()}
+}
+function drawChops(){
+ const n=Math.min(S.own.chop,60);if(!n)return;const g=bowlGeo(),tt=performance.now()/1000,poke=Math.floor(tt*6)%n,ph=(tt*6)%1;
+ const c=calc(),per=c.per.chop*(buffs.frenzy>0?7:1);
+ for(let i=0;i<n;i++){const a=i/n*6.283+tt*.12,ring=1.28+(i%2)*.1,push=i===poke?Math.sin(ph*Math.PI)*.14:0,d=ring-push;
+  const x=g.x+Math.cos(a)*g.R*d,y=g.y-10+Math.sin(a)*g.R*.8*d,ang=Math.atan2(g.y-10-y,g.x-x);
+  fctx.save();fctx.translate(x,y);fctx.rotate(ang);fctx.scale(1.35,1.35);
+  fctx.strokeStyle='#c9a36a';fctx.lineWidth=2;fctx.lineCap='round';fctx.beginPath();fctx.moveTo(-12,-2.5);fctx.lineTo(10,-1);fctx.moveTo(-12,2.5);fctx.lineTo(10,1);fctx.stroke();
+  fctx.strokeStyle='#7a5a32';fctx.beginPath();fctx.moveTo(6,-1.2);fctx.lineTo(10,-1);fctx.moveTo(6,1.2);fctx.lineTo(10,1);fctx.stroke();
+  fctx.restore();
+  if(i===poke&&ph<.2&&n<=12&&per>0&&!chopShown[poke]){chopShown[poke]=1;floats.push({x:x,y:y-8,txt:'+'+F(per*n/6,1),life:.8,auto:true,small:true})}
+  if(i===poke&&ph>.5)chopShown[poke]=0;
+ }
+}
+let chopShown={};
+function drawRoute(){
+ const rs=rawStage();if(!rs||!S.route)return;const g=bowlGeo(),tt=performance.now()/1000;
+ if(S.route==='A'){
+  const P=[['#cfcfcf',6],['#d0643c',7],['#e8c46a',7.5],['#d8ecf5',6],['#d9a877',10],['#ffd26a',0]];
+  for(let i=0;i<Math.min(rs,5);i++){const [col,r]=P[i],R=g.R*(1.25+i*.2),sp=.5/(i+1),a=tt*sp+i*1.7,x=g.x+Math.cos(a)*R,y=g.y-20+Math.sin(a)*R*.32;
+   fctx.strokeStyle='rgba(160,190,255,.12)';fctx.lineWidth=1;fctx.beginPath();fctx.ellipse(g.x,g.y-20,R,R*.32,0,0,7);fctx.stroke();
+   fctx.fillStyle=col;fctx.beginPath();fctx.arc(x,y,r,0,7);fctx.fill();
+   fctx.fillStyle='rgba(120,210,90,.85)';fctx.beginPath();fctx.arc(x-r*.3,y-r*.2,r*.45,0,7);fctx.arc(x+r*.35,y+r*.3,r*.3,0,7);fctx.fill();
+   if(i===4){fctx.strokeStyle='rgba(230,210,160,.8)';fctx.lineWidth=2;fctx.beginPath();fctx.ellipse(x,y,r*1.8,r*.5,-.3,0,7);fctx.stroke()}}
+  if(rs>=6){fctx.strokeStyle=`rgba(255,210,110,${.35+.15*Math.sin(tt*2)})`;fctx.lineWidth=4;fctx.setLineDash([6,5]);fctx.beginPath();fctx.ellipse(g.x,g.y-20,g.R*2.35,g.R*.62,0,0,7);fctx.stroke();fctx.setLineDash([])}
+ }else{
+  const n=Math.min(rs*2,10);
+  for(let i=0;i<n;i++){const side=i%2?1:-1,k=Math.floor(i/2),x=g.x+side*(g.R*1.05+k*22),base=g.y+g.R*.55-k*6,top=base-58-k*4;
+   fctx.strokeStyle='#6b4a2a';fctx.lineWidth=2.5;fctx.beginPath();fctx.moveTo(x,base);fctx.lineTo(x,top);fctx.stroke();
+   fctx.fillStyle='#c8281e';fctx.beginPath();fctx.moveTo(x,top);for(let j=0;j<=6;j++){const fx2=x+side*j*5,fy=top+Math.sin(tt*4+j*.8+i)*2.2;fctx.lineTo(fx2,fy)}for(let j=6;j>=0;j--){const fx2=x+side*j*5,fy=top+20+Math.sin(tt*4+j*.8+i)*2.2;fctx.lineTo(fx2,fy)}fctx.closePath();fctx.fill();
+   fctx.fillStyle='#fffaf0';fctx.beginPath();fctx.ellipse(x+side*15,top+10+Math.sin(tt*4+2+i)*2,4,2.2,.4*side,0,7);fctx.fill()}
+ }
+}
+document.querySelector('.bowlWrap').addEventListener('pointerdown',e=>{
+ if(!S.worms.length)return;const fr=fx.getBoundingClientRect(),px=e.clientX-fr.left,py=e.clientY-fr.top,g=bowlGeo();
+ for(const w of S.worms){const x=g.x+Math.cos(w.a)*g.R*w.d,y=g.y+Math.sin(w.a)*g.R*.75*w.d;
+  if(Math.hypot(px-x,py-y)<18){e.stopPropagation();e.preventDefault();w.hp--;
+   if(w.hp<=0){const v=w.eaten*1.1;S.rice+=v;S.baked+=v;S.allTime+=v;S.wormPops++;S.wormTotal+=v;S.worms=S.worms.filter(q=>q!==w);
+    for(let i=0;i<10;i++)parts.push({x,y,vx:rnd(-180,180),vy:rnd(-260,-60),r:rnd(0,6),vr:rnd(-10,10),life:rnd(.5,.9),gold:false});
+    floats.push({x,y:y-12,txt:(S.route==='B'?'탐관오리 혼쭐! ':'메뚜기 퇴치! ')+(v>=1?'+'+F(v,1):''),life:1.3})}
+   return}}
+},true);
+
+/* ---------- 시작 ---------- */
+(function offline(){const away=Math.min(12*3600,(Date.now()-S.last)/1000);if(away>30){const c=calc(),v=c.base*away*.5;if(v>=1){S.rice+=v;S.baked+=v;S.allTime+=v;setTimeout(()=>toast(`자리를 비운 ${T(away)} 동안 곳간에 ${F(v)} 톨이 쌓였다`),500);addNews('사회',`주인 자리 비운 ${T(away)} 동안 곳간에 쌀 ${F(v)} 톨 쌓여… 이웃 "부럽다"`)}const n=Math.min(40,Math.floor(away/GTICK));for(let i=0;i<n;i++)gardenTick(false)}})();
+fxResize();renderStore(true);renderMid(true);tickNews();persist();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();else last=performance.now()});
+window.addEventListener('pagehide',persist);
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
